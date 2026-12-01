@@ -5,7 +5,7 @@
 // 02 — RATES, Included / Extras, Taxes & Gratuity. Donnees : lib/charterPrices.js.
 // Utilise dans la fiche detail et dans la modale « Modifier ».
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CHARTER_TYPES, RATE_PERIODS, RATE_TITLES_1, RATE_TITLES_2, RATE_CURRENCIES, RATE_UNITS,
   TAX_FIELDS, defaultUnitFor, normalizeCharterPrices, HOURS_CHOICES, cleanPriceInput,
@@ -45,10 +45,10 @@ function Chips({ options, value, onChange, allowNone, colorFor }) {
   );
 }
 
-function RateCard({ r, index, typeKey, onChange, onRemove }) {
+function RateCard({ r, index, typeKey, onChange, onRemove, flash }) {
   const set = (patch) => onChange({ ...r, ...patch });
   return (
-    <div className="pr-card">
+    <div className={`pr-card ${flash ? 'pr-flash' : ''}`} id={`rate-${typeKey}-${index}`}>
       <div className="pr-card-h">
         <span className="pr-pill">Rate {index + 1}</span>
         <button type="button" className="ic del" onClick={onRemove} title="Remove">✕</button>
@@ -112,8 +112,29 @@ function RateCard({ r, index, typeKey, onChange, onRemove }) {
   );
 }
 
-export default function CharterPricesEditor({ value, onChange }) {
-  const [tab, setTab] = useState(CHARTER_TYPES[0].key);
+export default function CharterPricesEditor({ value, onChange, focus }) {
+  const [tab, setTabState] = useState(CHARTER_TYPES[0].key);
+  // Onglet choisi a la main : on ne le change plus automatiquement.
+  const picked = useRef(false);
+  const setTab = (k) => { picked.current = true; setTabState(k); };
+  // Fiche sans Week Charter (client 2026-12-01) : ouverture automatique sur le premier
+  // type de charter qui a des rates (Day, Half-day, Hours...) au lieu d'un Week vide.
+  useEffect(() => {
+    if (picked.current || (value?.[tab]?.rates || []).length) return;
+    const first = CHARTER_TYPES.find((t) => (value?.[t.key]?.rates || []).length);
+    if (first) setTabState(first.key);
+  }, [value]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Clic sur une date du tableau « Dates des tarifs Ankor » : ouvre la rate correspondante.
+  const [flash, setFlash] = useState(null);
+  useEffect(() => {
+    if (!focus) return;
+    picked.current = true;
+    setTabState(focus.type);
+    setFlash(`${focus.type}-${focus.index}`);
+    const t1 = setTimeout(() => document.getElementById(`rate-${focus.type}-${focus.index}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+    const t2 = setTimeout(() => setFlash(null), 2200);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [focus]);
   const cur = value[tab];
   const setCur = (patch) => onChange({ ...value, [tab]: { ...cur, ...patch } });
   const rates = cur.rates;
@@ -129,7 +150,7 @@ export default function CharterPricesEditor({ value, onChange }) {
       <div className="pr-sh">02 — Rates <span className="cnt">{rates.length} rate(s)</span></div>
       <div className="pr-cards">
         {rates.map((r, i) => (
-          <RateCard key={i} r={r} index={i} typeKey={tab}
+          <RateCard key={i} r={r} index={i} typeKey={tab} flash={flash === `${tab}-${i}`}
             onChange={(nr) => setCur({ rates: rates.map((x, idx) => (idx === i ? nr : x)) })}
             onRemove={() => setCur({ rates: rates.filter((_, idx) => idx !== i) })} />
         ))}

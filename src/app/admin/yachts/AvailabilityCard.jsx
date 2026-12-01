@@ -1,10 +1,33 @@
 'use client';
 
-// Carte « Availability Period » (client 2026-11-22), admin seulement, lecture seule :
+// Carte « Availability Period » (client 2026-11-22), admin seulement :
 // periodes des tarifs Ankor + periodes citees dans les descriptions Ankor.
+// Client 2026-12-01 :
+//  - chaque date est cliquable et ouvre la rate correspondante ;
+//  - date deja saisie dans le Sub-title d'une rate : texte couleur champagne ;
+//  - colonne de droite : zones precises (Med W / Med E...) et fetes (Christmas, NY).
 import { useState } from 'react';
+import { CHARTER_TYPES } from '@/lib/charterPrices';
 
-export default function AvailabilityCard({ data }) {
+const CHAMPAGNE = '#F2DFB4';
+
+/** Rate du formulaire qui correspond a une ligne du tableau : { type, index, entered }. */
+function findRate(prices, row) {
+  if (!prices) return null;
+  for (const t of CHARTER_TYPES) {
+    const rates = prices[t.key]?.rates || [];
+    const i = rates.findIndex((r) => String(r.subtitle || '').includes(row.period));
+    if (i >= 0) return { type: t.key, index: i, entered: true };
+  }
+  for (const t of CHARTER_TYPES) {
+    const rates = prices[t.key]?.rates || [];
+    const i = rates.findIndex((r) => row.name && (r.legacyTitle === row.name));
+    if (i >= 0) return { type: t.key, index: i, entered: false };
+  }
+  return null;
+}
+
+export default function AvailabilityCard({ data, prices, onOpenRate }) {
   const [open, setOpen] = useState(true);
   const rates = data?.rates || [];
   const desc = data?.descriptions || [];
@@ -26,12 +49,29 @@ export default function AvailabilityCard({ data }) {
               <div style={{ fontWeight: 600, marginBottom: 6 }}>Dates des tarifs Ankor</div>
               <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: 12 }}>
                 <tbody>
-                  {rates.map((r, i) => (
-                    <tr key={i} style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-                      <td style={{ padding: '6px 8px', opacity: 0.75 }}>{r.name || '—'}</td>
-                      <td style={{ padding: '6px 8px', whiteSpace: 'nowrap' }}>{r.period}</td>
-                    </tr>
-                  ))}
+                  {rates.map((r, i) => {
+                    const hit = findRate(prices, r);
+                    const tags = [...(r.holiday || []), ...(r.zones || [])];
+                    return (
+                      <tr key={i} style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+                        <td style={{ padding: '6px 8px', opacity: 0.75 }}>{r.name || '—'}</td>
+                        <td style={{ padding: '6px 8px', whiteSpace: 'nowrap' }}>
+                          {hit && onOpenRate ? (
+                            <button type="button" onClick={() => onOpenRate(hit.type, hit.index)}
+                              title={hit.entered ? 'Date déjà saisie — ouvrir la rate' : 'Ouvrir la rate'}
+                              style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer', font: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3, color: hit.entered ? CHAMPAGNE : 'inherit', fontWeight: hit.entered ? 600 : 400 }}>
+                              {r.period}
+                            </button>
+                          ) : r.period}
+                        </td>
+                        <td style={{ padding: '6px 8px', textAlign: 'right' }}>
+                          {tags.map((t) => (
+                            <span key={t} style={{ display: 'inline-block', marginLeft: 6, marginBottom: 2, padding: '1px 8px', borderRadius: 10, fontSize: 11, border: '1px solid rgba(255,255,255,0.18)', color: t === 'Christmas' || t === 'NY' ? CHAMPAGNE : 'inherit', whiteSpace: 'nowrap' }}>{t}</span>
+                          ))}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </>

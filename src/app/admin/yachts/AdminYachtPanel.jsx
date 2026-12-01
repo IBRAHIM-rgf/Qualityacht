@@ -1037,6 +1037,7 @@ function EditModal({ yacht, onClose, onSave }) {
   // Tarifs Ankor pre-remplis : n'ecrasent rien tant qu'ils ne sont pas modifies.
   const [pricingPrefilled, setPricingPrefilled] = useState(false);
   const [pricingTouched, setPricingTouched] = useState(false);
+  const [rateFocus, setRateFocus] = useState(null);
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -1146,8 +1147,9 @@ function EditModal({ yacht, onClose, onSave }) {
                 ces prix remplacent ceux d'Ankor sur le site.
               </p>
             )}
-            <CharterPricesEditor value={form.custom_pricing} onChange={(custom_pricing) => { setPricingTouched(true); setForm((f) => ({ ...f, custom_pricing })); }} />
-            <AvailabilityCard data={details.loading ? null : (details.availability || { rates: [], descriptions: [] })} />
+            <CharterPricesEditor value={form.custom_pricing} onChange={(custom_pricing) => { setPricingTouched(true); setForm((f) => ({ ...f, custom_pricing })); }} focus={rateFocus} />
+            <AvailabilityCard data={details.loading ? null : (details.availability || { rates: [], descriptions: [] })}
+              prices={form.custom_pricing} onOpenRate={(type, index) => setRateFocus({ type, index, n: Date.now() })} />
           </div>
           {/* Day Charter : case seule (les prix sont dans l'onglet Day Charter ci-dessus) */}
           <div>

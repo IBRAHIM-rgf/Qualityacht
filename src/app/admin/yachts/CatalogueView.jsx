@@ -549,6 +549,7 @@ function DetailPage({ y, regLabel, subLabel, regionLabels = {}, subRegionsByRegi
   const [caOpen, setCaOpen] = useState(false);
   const [dp, setDp] = useState(null); // { key, left, top }
   const [avail, setAvail] = useState(null); // Availability Period (client 2026-11-22)
+  const [rateFocus, setRateFocus] = useState(null);
 
   useEffect(() => {
     let alive = true;
@@ -709,9 +710,9 @@ function DetailPage({ y, regLabel, subLabel, regionLabels = {}, subRegionsByRegi
         </div>
       </div>
 
-      <CharterPricesEditor value={prices} onChange={(v) => { setPrices(v); setDirty(true); }} />
+      <CharterPricesEditor value={prices} onChange={(v) => { setPrices(v); setDirty(true); }} focus={rateFocus} />
 
-      <AvailabilityCard data={avail} />
+      <AvailabilityCard data={avail} prices={prices} onOpenRate={(type, index) => setRateFocus({ type, index, n: Date.now() })} />
 
       {/* Categories Charter — case cochee = ajout automatique a la section du site */}
       <div className={`acc ${catsOpen ? 'open' : ''}`}>
