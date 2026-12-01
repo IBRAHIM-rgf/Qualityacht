@@ -8,6 +8,8 @@
 // Sur le site, les valeurs modifiees remplacent celles d'Ankor (listes + fiche).
 // Aucun acces BDD ici : module partage serveur / client.
 
+import { regionOfZone, regionById, zoneTag } from './regionConfig';
+
 // Champs texte (cle -> libelle admin).
 export const OVERRIDE_TEXT_FIELDS = [
   ['name', 'Nom du navire'],
@@ -336,7 +338,11 @@ export function ankorDatesSubtitle(effectiveDates, now = new Date()) {
   const current = list.find((d) => new Date(d.to) >= now) || list[list.length - 1];
   const md = (iso) => { const d = new Date(iso); return `${d.getUTCMonth()}-${d.getUTCDate()}`; };
   const repeats = list.length > 1 && list.every((d) => md(d.from) === md(list[0].from) && md(d.to) === md(list[0].to));
-  return `${fmtDay(current.from)} – ${fmtDay(current.to)}${repeats ? ' (Repeats Every Year)' : ''}`;
+  if (repeats) return `${fmtDay(current.from)} – ${fmtDay(current.to)} (Repeats Every Year)`;
+  // Plusieurs periodes : toutes les dates encore a venir dans le Sub-title (client 2026-12-01).
+  const upcoming = list.filter((d) => new Date(d.to) >= now);
+  const shown = upcoming.length ? upcoming : [current];
+  return [...new Set(shown.map((d) => `${fmtDay(d.from)} – ${fmtDay(d.to)}`))].join(' / ');
 }
 
 function ankorPeriod(p) {
@@ -368,7 +374,7 @@ export function ankorPricingToCharterTypes(pricing) {
     if (!(base > 0)) continue;
     const [typeKey, unit] = map;
     const name = String(p?.name || '').trim();
-    (out[typeKey] ||= { rates: [] }).rates.push({
+    const rate = {
       period: ankorPeriod(p),
       title1: '',
       title2: '',
@@ -380,7 +386,20 @@ export function ankorPricingToCharterTypes(pricing) {
       zones: labelList(p?.inclusionZones),
       apa,
       vat,
-    });
+    };
+    // Meme prix sur plusieurs regions : une rate par region (client 2026-12-01).
+    const groups = new Map();
+    for (const z of rate.zones) {
+      const rid = regionOfZone(z) || '';
+      if (!groups.has(rid)) groups.set(rid, []);
+      groups.get(rid).push(z);
+    }
+    const known = [...groups.keys()].filter(Boolean);
+    const bucket = (out[typeKey] ||= { rates: [] }).rates;
+    if (known.length < 2) { bucket.push(rate); continue; }
+    for (const [rid, zones] of groups) {
+      bucket.push({ ...rate, title2: rid ? regionById(rid).en : '', zones });
+    }
   }
   return out;
 }
@@ -402,7 +421,41 @@ function periodSnippets(text) {
     .map((s) => (s.length > 260 ? `${s.slice(0, 257)}…` : s));
 }
 
-/** -> { rates: [{ name, period }], descriptions: [{ from, text }] } */
+// Colonne de droite du tableau (client 2026-12-01) : zones precises (Med W / Med E...)
+// et fetes (Christmas, NY) quand la periode ou le nom du tarif les couvre.
+function availabilityZones(zones) {
+  const out = [];
+  let other = false;
+  for (const z of zones || []) {
+    const rid = regionOfZone(z);
+    const tag = rid ? zoneTag(rid) : '';
+    if (tag) { if (!out.includes(tag)) out.push(tag); } else other = true;
+  }
+  if (!out.length && other) return (zones || []).slice(0, 3);
+  return out;
+}
+
+function holidayOf(name, from, to) {
+  const n = String(name || '');
+  const tags = [];
+  const a = new Date(from); const b = new Date(to);
+  const ok = !Number.isNaN(a.getTime()) && !Number.isNaN(b.getTime());
+  const covers = (m, day) => {
+    if (!ok) return false;
+    for (let y = a.getUTCFullYear(); y <= b.getUTCFullYear(); y += 1) {
+      const t = Date.UTC(y, m, day);
+      if (t >= a.getTime() && t <= b.getTime()) return true;
+    }
+    return false;
+  };
+  // Une saison entiere n'est pas une periode de fetes : seulement les periodes courtes.
+  const short = ok && (b - a) / 86400000 <= 45;
+  if (/christmas|xmas|no[eë]l/i.test(n) || (short && covers(11, 25))) tags.push('Christmas');
+  if (/new\s*year|\bnye?\b|nouvel/i.test(n) || (short && (covers(11, 31) || covers(0, 1)))) tags.push('NY');
+  return tags;
+}
+
+/** -> { rates: [{ name, period, zones, holiday }], descriptions: [{ from, text }] } */
 export function ankorAvailability(pricing, yachtDescription = '') {
   const list = Array.isArray(pricing?.pricingInfo) ? pricing.pricingInfo : [];
   const rates = [];
@@ -415,7 +468,7 @@ export function ankorAvailability(pricing, yachtDescription = '') {
       const key = `${p?.name}|${period}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      rates.push({ name: String(p?.name || ''), period, from: d.from });
+      rates.push({ name: String(p?.name || ''), period, from: d.from, to: d.to, zones: labelList(p?.inclusionZones) });
     }
   }
   rates.sort((a, b) => new Date(a.from) - new Date(b.from));
@@ -435,5 +488,5 @@ export function ankorAvailability(pricing, yachtDescription = '') {
     push(name, p?.pricing?.note);
     for (const li of (Array.isArray(p?.pricing?.lineItems) ? p.pricing.lineItems : [])) push(name, li?.conditions);
   }
-  return { rates: rates.map(({ name, period }) => ({ name, period })), descriptions };
+  return { rates: rates.map(({ name, period, from, to, zones }) => ({ name, period, zones: availabilityZones(zones), holiday: holidayOf(name, from, to) })), descriptions };
 }

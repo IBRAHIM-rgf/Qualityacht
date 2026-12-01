@@ -42,3 +42,40 @@ export function yachtRegionIds(regions) {
   const seen = new Set();
   return (Array.isArray(regions) ? regions : []).filter((id) => BY_ID[id] && !seen.has(id) && seen.add(id));
 }
+
+// ── Zone Ankor -> region (client 2026-12-01) ──
+// Sert a ouvrir une rate par region quand une meme zone tarifaire couvre plusieurs
+// regions, et a preciser les zones du tableau « Dates des tarifs Ankor » (Med W / Med E).
+const ZONE_RULES = [
+  ['arctic', /Troms|Svalbard|Greenland|Iceland|Arctic/i],
+  ['east-mediterranean', /Greece|Croatia|Turkey|T[üu]rkiye|Adriatic|Montenegro|Ionian|Aegean|Athens|Mykonos|Slovenia|Venice|Albania|Cyprus|East(ern)? Med|Lefkas|Split|Dubrovnik|Cyclades|Dodecanese|Crete|Malta/i],
+  ['west-mediterranean', /Sardinia|Sardegna|Italy|Sicily|France|French Riviera|C[ôo]te d.Azur|Corsica|Naples|Amalfi|Balearic|Mallorca|Majorca|Ibiza|Menorca|Monaco|Florence|Tuscany|West(ern)? Med|Spain|Tyrrhenian|Palermo|Marseille|Catania|Pantelleria|Rome|Barcelona|Cagliari|Genoa|Liguria|Tunisia|Gibraltar|Morocco/i],
+  ['northern-europe', /Sweden|Norway|Denmark|Finland|Baltic|Poland|Gda|Germany|Netherlands|United Kingdom|Scotland|Ireland/i],
+  ['antarctica', /Antarctic|Ushuaia|Falkland|South Georgia/i],
+  ['south-east-asia', /Thailand|Andaman Sea|Malaysia|Phuket|Langkawi|Cambodia|Vietnam|Philippines|Singapore/i],
+  ['indonesia', /Indonesia|Bali|Komodo|Raja Ampat/i],
+  ['indian-ocean', /Maldives|Seychelles|Mauritius|Madagascar|Sri Lanka|Andaman Is|Indian Ocean/i],
+  ['bahamas', /Bahamas|Nassau|Exuma/i],
+  ['caribbean', /Virgin Is|Turks and Caicos|Guadeloupe|St-Martin|St\. Martin|Caribbean|Grenada|Antigua|Anguilla|Barth|Kitts|Montserrat|Martinique|Saint Vincent|St\. Vin|Grenadines|Dominican|Dominica|Saint Lucia|St\. Lucia|Barbados|Trinidad|Sint Maarten|Barbuda|Cayman|Jamaica|Puerto Rico|Cuba/i],
+  ['north-america', /United States|USA|Florida|Connecticut|Maine|Massachusetts|New Hampshire|Rhode Island|Vermont|California|New York|Washington|Chesapeake|Newport|Miami|Palm Beach|Mexico|Alaska|Canada|British Columbia/i],
+  ['arabian-gulf', /Dubai|Abu Dhabi|United Arab Emirates|UAE|Oman|Qatar|Bahrain|Kuwait/i],
+  ['oceania', /Whitsunday|Australia|Great Barrier Reef|Hamilton Island|Queensland|Sydney|New Zealand/i],
+  ['pacific-ocean', /Fiji|Polynesia|Tahiti|Papeete|Bora Bora|Tonga|Tuvalu|Samoa|Cook Is|Vanuatu|New Caledonia|Gal[áa]pagos|Hawaii|Palau/i],
+  ['central-america', /Costa Rica|El Salvador|Panama|Belize|Honduras|Guatemala|Nicaragua|Brazil/i],
+  ['east-asia', /Japan|Hong Kong|Korea|Taiwan|China|Hainan/i],
+  ['africa', /Zimbabwe|Ivoire|Egypt|Red Sea|South Africa|Kenya|Tanzania|Zanzibar|Mozambique|Namibia/i],
+];
+
+/** Libelle de zone Ankor -> identifiant de region (ou null si non reconnu). */
+export function regionOfZone(label) {
+  const z = String(label || '');
+  for (const [id, re] of ZONE_RULES) if (re.test(z)) return id;
+  return null;
+}
+
+/** Code court pour le tableau des dates : « Med W », « Med E », sinon le nom anglais. */
+export function zoneTag(regionId) {
+  if (regionId === 'west-mediterranean') return 'Med W';
+  if (regionId === 'east-mediterranean') return 'Med E';
+  return BY_ID[regionId]?.en || '';
+}
