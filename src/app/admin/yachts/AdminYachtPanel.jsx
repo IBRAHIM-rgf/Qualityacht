@@ -12,7 +12,7 @@ import {
   Plus, Check, X, Eye, EyeOff, Star, Edit3, Trash2,
   Database, Globe, Loader2, Users,
 } from 'lucide-react';
-import { HANDICAPS_BY_CAT, HANDICAP_LABELS, parseHandicaps } from '@/lib/handicaps';
+import { HANDICAPS_BY_CAT, HANDICAP_LABELS_FR as HANDICAP_LABELS, parseHandicaps } from '@/lib/handicaps';
 import { normalizeDayCharter } from '@/lib/customPricing';
 import { normalizeCharterPrices, hasAnyPrice } from '@/lib/charterPrices';
 import CharterPricesEditor, { pricesToForm } from './CharterPricesEditor';
@@ -934,7 +934,7 @@ function ManualAddTab({ onAdd }) {
                 <select value={hCat} onChange={e => { setHCat(e.target.value); setHType(''); }}
                   className="w-full px-3 py-2 bg-[#2a2a30] border border-[#C0C0C0]/30 rounded-lg text-[#acb0cd] text-sm">
                   <option value="">— Choisir —</option>
-                  {HANDICAPS_BY_CAT.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                  {HANDICAPS_BY_CAT.map(c => <option key={c.id} value={c.id}>{c.fr || c.label}</option>)}
                 </select>
               </div>
               <div>
@@ -942,7 +942,7 @@ function ManualAddTab({ onAdd }) {
                 <select value={hType} onChange={e => setHType(e.target.value)} disabled={!hCat}
                   className="w-full px-3 py-2 bg-[#2a2a30] border border-[#C0C0C0]/30 rounded-lg text-[#acb0cd] text-sm disabled:opacity-40">
                   <option value="">— Choisir —</option>
-                  {hOptions.map(h => <option key={h.id} value={h.id}>{h.type}</option>)}
+                  {hOptions.map(h => <option key={h.id} value={h.id}>{h.fr || h.type}</option>)}
                 </select>
               </div>
               <button type="button" onClick={addHandicap} disabled={!hType}
@@ -1200,7 +1200,7 @@ function EditModal({ yacht, onClose, onSave }) {
                   <select value={hCat} onChange={e => { setHCat(e.target.value); setHType(''); }}
                     className="w-full px-3 py-2 bg-[#2a2a30] border border-[#C0C0C0]/30 rounded-lg text-[#acb0cd] text-sm">
                     <option value="">— Choisir —</option>
-                    {HANDICAPS_BY_CAT.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                    {HANDICAPS_BY_CAT.map(c => <option key={c.id} value={c.id}>{c.fr || c.label}</option>)}
                   </select>
                 </div>
                 <div>
@@ -1208,7 +1208,7 @@ function EditModal({ yacht, onClose, onSave }) {
                   <select value={hType} onChange={e => setHType(e.target.value)} disabled={!hCat}
                     className="w-full px-3 py-2 bg-[#2a2a30] border border-[#C0C0C0]/30 rounded-lg text-[#acb0cd] text-sm disabled:opacity-40">
                     <option value="">— Choisir —</option>
-                    {hOptions.map(h => <option key={h.id} value={h.id}>{h.type}</option>)}
+                    {hOptions.map(h => <option key={h.id} value={h.id}>{h.fr || h.type}</option>)}
                   </select>
                 </div>
                 <button type="button" onClick={addHandicap} disabled={!hType}

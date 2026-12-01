@@ -745,14 +745,14 @@ function DetailPage({ y, regLabel, subLabel, regionLabels = {}, subRegionsByRegi
                       <div className="catx-t">Sous-catégories — handicaps accommodés</div>
                       {HANDICAPS_BY_CAT.map((sec) => (
                         <div key={sec.id} className="catx-sec">
-                          <div className="catx-st">{sec.label}</div>
+                          <div className="catx-st">{sec.fr || sec.label}</div>
                           <div className="catx-g">
                             {sec.items.map((h) => {
                               const on = handis.includes(h.id);
                               return (
                                 <label key={h.id} className={`chk ${on ? 'on' : ''}`}>
                                   <input type="checkbox" checked={on} onChange={() => { setHandis(on ? handis.filter((x) => x !== h.id) : [...handis, h.id]); setDirty(true); }} />
-                                  {h.type}
+                                  {h.fr || h.type}
                                 </label>
                               );
                             })}
