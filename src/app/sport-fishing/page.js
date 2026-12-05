@@ -18,6 +18,7 @@ import Link from 'next/link';
 import FishingZonesMap from './FishingZonesMap';
 import HeroVideo from './HeroVideo';
 import FloatingGallery from './FloatingGallery';
+import FishCatalog from './FishCatalog';
 import { FISHING_ZONES } from './fishing-zones';
 
 export const metadata = {
@@ -144,6 +145,9 @@ export default function SportFishingPage() {
           The Islands » / « Caribbean Fishing Zones » — sur le meme fond #26272a,
           donc sans rupture. En ajouter un second aurait fait doublon. */}
       <FishingZonesMap />
+
+      {/* ══ FISH CATALOG (client 2026-12-05) : especes par categorie + planisphere des destinations ══ */}
+      <FishCatalog />
 
       {/* ══ CTA FINAL ══ */}
       <section className="px-6 md:px-14 pb-20 md:pb-28">
