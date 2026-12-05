@@ -10,6 +10,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import { getAnkorImageUrl } from '@/lib/utils';
 import { normalizeCharterPrices, formatPriceAmount, hasAnyPrice, missingRateInfo } from '@/lib/charterPrices';
 import { mergeSourceAndOverrides } from '@/lib/yachtOverrides';
+import { lowestCustomPriceLabel } from '@/lib/customPricing';
 import CharterPricesEditor, { pricesToForm } from './CharterPricesEditor';
 import AvailabilityCard from './AvailabilityCard';
 import { ADMIN_CATEGORIES, ICON_COLUMNS, isCategoryOn, SAVE_COLORS, saveColorHex } from '@/lib/adminCategories';
@@ -464,7 +465,9 @@ function FragmentRow({ y, expanded, onExpand, onOpen, regLabel, subLabel, onTogg
         <td className="muted" style={{ fontWeight: 700, letterSpacing: 1 }}>{chStr(y) || '—'}</td>
         {/* Prix Week Charter : couleur de la personne qui a enregistre la fiche (client 2026-11-03). */}
         <td title={y.admin_extra?.saved ? `Enregistré le ${new Date(y.admin_extra.saved.at).toLocaleString('fr-CH', { dateStyle: 'short', timeStyle: 'short' })}` : undefined}
-          style={saveColorHex(y.admin_extra?.saved?.color) ? { color: saveColorHex(y.admin_extra.saved.color), fontWeight: 700 } : undefined}>{priceTxt(y.term)}</td>
+          style={saveColorHex(y.admin_extra?.saved?.color) ? { color: saveColorHex(y.admin_extra.saved.color), fontWeight: 700 } : undefined}>
+          {/* Sans Week Charter : prix du premier type rempli, avec son unite (client 2026-12-04). */}
+          {y.term ? priceTxt(y.term) : (lowestCustomPriceLabel(y.custom_pricing) || '—')}</td>
         <td>{lenTxt(y)}</td>
         <td>{y.sleeps ?? '—'}</td>
         <td>{y.cabinsN ?? '—'}</td>
