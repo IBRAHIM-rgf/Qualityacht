@@ -6,7 +6,7 @@
 
 // Depuis le 2026-10-31 : fiches de prix par type de charter (lib/charterPrices.js).
 // Ce module garde ses fonctions pour les listes et la fiche, a partir de ce modele.
-import { normalizeCharterPrices, flatRates, rateTitle, formatPriceAmount, RATE_CURRENCIES } from './charterPrices';
+import { normalizeCharterPrices, flatRates, rateTitle, formatPriceAmount, unitSuffix, RATE_CURRENCIES } from './charterPrices';
 
 export const PRICING_GROUPS = ['summer', 'winter'];
 export const PRICING_CURRENCIES = RATE_CURRENCIES.map((c) => c.code);
@@ -24,6 +24,7 @@ export function normalizeCustomPricing(raw, legacyDayRaw = null) {
     apa: r.apa,
     vat: r.vat,
     type: r.type,
+    hours: r.hours,
   }));
 }
 
@@ -31,13 +32,21 @@ export function formatCustomPrice(amount, currency = 'EUR') {
   return formatPriceAmount(amount, currency);
 }
 
-/** Carte la moins chere (priorite semaine, sinon jour). */
+/** Carte la moins chere : Week Charter en priorite ; sans Week Charter (client 2026-12-04),
+ *  premier type rempli dans l'ordre des onglets (Day, Half-day, Hours...), meme unite. */
 export function lowestCustomPrice(rows) {
   const list = normalizeCustomPricing(rows);
   if (!list.length) return null;
   const weekly = list.filter((r) => r.unit === 'WEEK');
-  const pool = weekly.length ? weekly : list;
+  const pool = weekly.length ? weekly : list.filter((r) => r.type === list[0].type && r.unit === list[0].unit);
   return pool.reduce((min, r) => (min == null || r.price < min.price ? r : min), null);
+}
+
+/** Prix le plus bas avec son unite, ex. « 17 400 $ / day » (cartes et admin). */
+export function lowestCustomPriceLabel(rows) {
+  const low = lowestCustomPrice(rows);
+  if (!low) return '';
+  return `${formatPriceAmount(low.price, low.currency)} ${unitSuffix(low.unit, low.hours)}`.trim();
 }
 
 /** Convertit les cartes admin au format Ankor `pricing` (pricingInfo + *PricingFrom). */
@@ -80,7 +89,8 @@ export function applyCustomPricingToYacht(yacht, rows) {
   return {
     ...yacht,
     pricePerHour: low.unit === 'WEEK' ? formatted : null,
-    price: low.unit === 'WEEK' ? yacht.price : formatted,
+    // Sans Week Charter : prix avec son unite (/ day, / half-day...), client 2026-12-04.
+    price: low.unit === 'WEEK' ? yacht.price : lowestCustomPriceLabel(rows),
     _rawPricing: { ...(yacht._rawPricing || {}), ...ankor },
     customPricing: normalizeCustomPricing(rows),
   };
