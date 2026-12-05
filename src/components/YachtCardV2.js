@@ -175,7 +175,7 @@ export default function YachtCardV2({ yacht, accentColor }) {
             <p className=" text-sm mb-1">Price : <span className="font-semibold">{yacht.pricePerHour}/week</span></p>
           )}
           {!yacht.dayPrice && yacht.price && !yacht.pricePerHour && (
-            <p className=" text-sm mb-1">Prix : <span className="font-semibold">{yacht.price}</span></p>
+            <p className=" text-sm mb-1">Price : <span className="font-semibold">{yacht.price}</span></p>
           )}
         </div>
         {/* Description */}
