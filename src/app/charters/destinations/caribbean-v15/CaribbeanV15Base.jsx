@@ -227,7 +227,9 @@ function useScrollOscillate({ index = 0, sequentialStepMs = 200, randomMaxMs = 1
 // ── Carte rectangulaire ────────────────────────────────────────────────────────
 // En vue : cascade en ordre au scroll bas, aléatoire au scroll haut, puis
 // oscillation perpétuelle filtrée ↔ originale toutes les 6s (transitions 3s).
-export function DestCard({ name, image, imageOld, href, index = 0 }) {
+// sizeClass : hauteur / format de la case (defaut inchange) ; ex. carres / rectangles
+// des grilles 12 colonnes (client 2026-12-06).
+export function DestCard({ name, image, imageOld, href, index = 0, sizeClass = 'h-[220px] md:h-[280px]' }) {
   const [ref, lit, setLit] = useScrollOscillate({ index, sequentialStepMs: 400, randomMaxMs: 2000, intervalMs: 8000 });
   function handleClick(e) {
     e.preventDefault(); setLit(true);
@@ -238,7 +240,7 @@ export function DestCard({ name, image, imageOld, href, index = 0 }) {
     <a ref={ref} href={href} onClick={handleClick}
       onMouseEnter={() => setLit(true)}
       onTouchStart={() => setLit(true)}
-      className="relative overflow-hidden block cursor-pointer h-[220px] md:h-[280px]">
+      className={`relative overflow-hidden block cursor-pointer ${sizeClass}`}>
       {/* Fondu enchaîné via le flou :
           - Image qui disparaît : 3s, delay 0
           - Image qui apparaît  : 2.5s, delay 1.2s (démarre quand la 1ère est mi-floue) */}
