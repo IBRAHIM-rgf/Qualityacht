@@ -3,6 +3,7 @@
 import { seo } from '@/lib/seoMeta';
 import RegionYachtsPage from '../_shared/RegionYachtsPage';
 import CentralAmericaRegions from './CentralAmericaRegions';
+import CentralAmericaRegionCards from './CentralAmericaRegionCards';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/central-america');
@@ -12,6 +13,8 @@ export const dynamic = 'force-dynamic';
 export default function Page() {
   return (
     <>
+      {/* Cases 12 colonnes (client 2026-12-06), au-dessus de Destinations by Region. */}
+      <CentralAmericaRegionCards />
       <CentralAmericaRegions />
       <RegionYachtsPage region="central-america" />
     </>
