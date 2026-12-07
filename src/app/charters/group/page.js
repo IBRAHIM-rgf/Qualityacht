@@ -18,6 +18,8 @@ const GROUP_GUIDES = {
   Bahamas: "/charters/group/bahamas",
   // Group North America (client 2026-11-08).
   "North America": "/charters/group/north-america",
+  // Group Antarctica (client 2026-12-07).
+  "The Antarctica": "/charters/group/antarctica",
 };
 
 const groupItems = destinations.map((d) =>
