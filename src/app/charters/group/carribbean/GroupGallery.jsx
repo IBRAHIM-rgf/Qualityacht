@@ -42,7 +42,16 @@ function Carte({ src, alt, classe }) {
   );
 }
 
-export default function GroupGallery() {
+// media (client 2026-12-07) : meme composition avec d'autres medias (ex. Group Antarctica) :
+// { top: [3 photos], video: { src, poster, alt }, bottom: [2 photos] }. Sans media :
+// les medias Caraibes, inchanges.
+const DEFAULT_MEDIA = {
+  top: PHOTOS_HAUT,
+  video: { src: `${D}/floating-party.mp4`, poster: `${D}/floating-party-poster.webp`, alt: 'Guests gathered on a floating platform beside the yacht' },
+  bottom: PHOTOS_BAS,
+};
+
+export default function GroupGallery({ media = DEFAULT_MEDIA }) {
   const [animer, setAnimer] = useState(false);
 
   useEffect(() => {
@@ -66,14 +75,14 @@ export default function GroupGallery() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-6 md:items-start">
-          {PHOTOS_HAUT.map((p) => <Carte key={p.src} {...p} />)}
+          {media.top.map((p) => <Carte key={p.src} {...p} />)}
         </div>
 
         {/* Video secondaire, en pleine largeur entre les deux rangees. */}
         <div className="relative mt-6 md:mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-[#C0C0C0]/20 bg-[#2e2f32]">
           <Image
-            src={`${D}/floating-party-poster.webp`}
-            alt="Guests gathered on a floating platform beside the yacht"
+            src={media.video.poster}
+            alt={media.video.alt}
             fill
             sizes="(max-width: 768px) 92vw, 1100px"
             className={`object-cover ${animer ? 'opacity-0' : 'opacity-100'} transition-opacity duration-700`}
@@ -81,8 +90,8 @@ export default function GroupGallery() {
           {animer && (
             // eslint-disable-next-line jsx-a11y/media-has-caption
             <video
-              src={`${D}/floating-party.mp4`}
-              poster={`${D}/floating-party-poster.webp`}
+              src={media.video.src}
+              poster={media.video.poster}
               autoPlay
               muted
               loop
@@ -95,7 +104,7 @@ export default function GroupGallery() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-12 md:gap-6 md:items-start mt-6 md:mt-10">
-          {PHOTOS_BAS.map((p) => <Carte key={p.src} {...p} />)}
+          {media.bottom.map((p) => <Carte key={p.src} {...p} />)}
         </div>
       </div>
     </section>
