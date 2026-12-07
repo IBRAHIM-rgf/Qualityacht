@@ -6,7 +6,7 @@
 //   Ligne 2 : Costa Rica (3/12) | El Salvador (6/12) | Belize (3/12) -> carre, rectangle, carre
 //   Ligne 3 : Brazil (4/12) | Guatemala (4/12) | Honduras (4/12)     -> carres
 // Photo filtree au repos puis reelle (systeme des autres grilles), nom en bas a gauche.
-// Telephone : 1 colonne.
+// Telephone : 1 colonne. Chaque case ouvre sa page avec les bateaux du pays (client 2026-12-07).
 import { CloudSection, RevealBlock, DestCard } from '../caribbean-v15/CaribbeanV15Base';
 
 const D = '/media/client/2026-12-06/central-america-cards';
@@ -38,7 +38,8 @@ export default function CentralAmericaRegionCards() {
             {CARDS.map((c, i) => (
               <div key={c.slug} className={c.span}>
                 <DestCard index={i} name={c.name} sizeClass={`w-full ${c.size}`}
-                  image={`${D}/${c.slug}-filtered.webp`} imageOld={`${D}/${c.slug}.webp`} />
+                  image={`${D}/${c.slug}-filtered.webp`} imageOld={`${D}/${c.slug}.webp`}
+                  href={`/charters/destinations/central-america/${c.slug}`} />
               </div>
             ))}
           </div>

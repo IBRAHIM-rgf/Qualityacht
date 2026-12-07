@@ -1,9 +1,8 @@
-// /charters/destinations/central-america — bateaux publies dans l'admin avec la region « central-america »
-// cochee (client 2026-11-01, comme Caribbean et Bahamas).
+// /charters/destinations/central-america — page destination sur le modele Caribbean (client
+// 2026-12-07) : hero video, cases (chacune ouvre la page de ses bateaux), Destinations by Region.
 import { seo } from '@/lib/seoMeta';
 import Link from 'next/link';
 import VideoHero from '@/components/vibe/VideoHero';
-import RegionYachtsPage from '../_shared/RegionYachtsPage';
 import CentralAmericaRegions from './CentralAmericaRegions';
 import CentralAmericaRegionCards from './CentralAmericaRegionCards';
 
@@ -47,7 +46,8 @@ export default function Page() {
       {/* Cases 12 colonnes (client 2026-12-06), au-dessus de Destinations by Region. */}
       <CentralAmericaRegionCards />
       <CentralAmericaRegions />
-      <RegionYachtsPage region="central-america" />
+      {/* Liste des bateaux en bas de page retiree (client 2026-12-07), comme Caribbean :
+          les bateaux sont dans les pages des cases. */}
     </>
   );
 }
