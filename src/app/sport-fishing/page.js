@@ -15,7 +15,6 @@
 // prise, ni saison, ni disponibilite.
 
 import Link from 'next/link';
-import FishingZonesMap from './FishingZonesMap';
 import HeroVideo from './HeroVideo';
 import FloatingGallery from './FloatingGallery';
 import FishCatalog from './FishCatalog';
@@ -139,12 +138,7 @@ export default function SportFishingPage() {
       {/* ══ TROIS PHOTOS FLOTTANTES ══ */}
       <FloatingGallery />
 
-      {/* ══ CARTE DES ZONES ══
-          Composant et donnees strictement inchanges. Le titre et l'introduction
-          demandes avant la carte existent deja dans le composant — « Grounds Across
-          The Islands » / « Caribbean Fishing Zones » — sur le meme fond #26272a,
-          donc sans rupture. En ajouter un second aurait fait doublon. */}
-      <FishingZonesMap />
+      {/* Premiere planisphere « Caribbean Fishing Zones » retiree (client 2026-12-08). */}
 
       {/* ══ FISH CATALOG (client 2026-12-05) : especes par categorie + planisphere des destinations ══ */}
       <FishCatalog />
