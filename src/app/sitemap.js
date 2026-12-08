@@ -8,6 +8,7 @@ import { GROUPS, groupSlug } from './charters/destinations/bahamas/bahamasGroups
 import { IO_GROUPS } from './charters/destinations/indian-ocean/indianOceanGroups';
 import { ARCTIC_GROUPS } from './charters/destinations/arctic/arcticGroups';
 import { CENTRAL_AMERICA_GROUPS } from './charters/destinations/central-america/centralAmericaGroups';
+import { NORTHERN_EUROPE_GROUPS } from './charters/destinations/arctic-northern-europe/northernEuropeGroups';
 import { NA_GROUPS } from './charters/destinations/north-america/northAmericaGroups';
 import { SILO } from './halal-yacht-charter/_silo/content';
 import { sailingTypes } from './only-for-you/data';
@@ -166,6 +167,7 @@ export default async function sitemap() {
     ...IO_GROUPS.map((g) => `/charters/destinations/indian-ocean/${g.slug}`),
     ...ARCTIC_GROUPS.map((g) => `/charters/destinations/arctic/${g.slug}`),
     ...CENTRAL_AMERICA_GROUPS.map((g) => `/charters/destinations/central-america/${g.slug}`),
+    ...NORTHERN_EUROPE_GROUPS.map((g) => `/charters/destinations/arctic-northern-europe/${g.slug}`),
     ...Object.keys(SILO).map((s) => `/halal-yacht-charter/${s}`),
     // Editorial (client 2026-11-05) : rubriques avec au moins un article + articles
     '/editorial',
