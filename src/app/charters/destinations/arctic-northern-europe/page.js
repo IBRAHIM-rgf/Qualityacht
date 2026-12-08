@@ -3,6 +3,7 @@
 import { seo } from '@/lib/seoMeta';
 import RegionYachtsPage from '../_shared/RegionYachtsPage';
 import NorthernEuropeRegionCards from './NorthernEuropeRegionCards';
+import NorthernEuropeRegions from './NorthernEuropeRegions';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/arctic-northern-europe');
@@ -13,6 +14,8 @@ export default function Page() {
   return (
     <>
       <NorthernEuropeRegionCards />
+      {/* Destinations by Region (client 2026-12-08), document du client. */}
+      <NorthernEuropeRegions />
       <RegionYachtsPage region="northern-europe" />
     </>
   );

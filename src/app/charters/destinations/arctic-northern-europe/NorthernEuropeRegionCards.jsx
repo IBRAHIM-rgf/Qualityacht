@@ -6,6 +6,7 @@
 //   Ligne 2 : Baltic Sea (3/12) | Greenland (6/12) | The Netherlands (3/12)  -> carre, rectangle, carre
 //   Ligne 3 : Iberia (4/12) | Scandinavia (4/12) | Iceland (4/12)            -> carres
 // Photo floue du client au repos puis reelle, nom en bas a gauche. Telephone : 1 colonne.
+// Chaque case ouvre sa page avec les bateaux de la sous-region (client 2026-12-08).
 import { CloudSection, RevealBlock, DestCard } from '../caribbean-v15/CaribbeanV15Base';
 
 const D = '/media/client/2026-12-08/northern-europe-cards';
@@ -37,7 +38,8 @@ export default function NorthernEuropeRegionCards() {
             {CARDS.map((c, i) => (
               <div key={c.slug} className={c.span}>
                 <DestCard index={i} name={c.name} sizeClass={`w-full ${c.size}`}
-                  image={`${D}/${c.slug}-filtered.webp`} imageOld={`${D}/${c.slug}.webp`} />
+                  image={`${D}/${c.slug}-filtered.webp`} imageOld={`${D}/${c.slug}.webp`}
+                  href={`/charters/destinations/arctic-northern-europe/${c.slug}`} />
               </div>
             ))}
           </div>
