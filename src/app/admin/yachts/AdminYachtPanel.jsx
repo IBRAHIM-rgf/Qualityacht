@@ -188,6 +188,15 @@ const SUB_REGION_LABELS = {
   'bahrain': 'Bahrain',
   'kuwait': 'Kuwait',
   'saudi-arabia-gulf-coast': 'Saudi Arabia — Gulf Coast',
+  // Europe du Nord (client 2026-12-08) : les 8 groupes du document du client.
+  'ne-baltic-sea': 'Baltic Sea',
+  'ne-british-isles': 'British Isles',
+  'ne-greenland': 'Greenland',
+  'ne-iberia': 'Iberia',
+  'ne-iceland': 'Iceland',
+  'ne-the-netherlands': 'The Netherlands',
+  'ne-northern-france': 'Northern France',
+  'ne-scandinavia': 'Scandinavia',
 };
 
 const SUB_REGIONS_BY_REGION = {
@@ -202,6 +211,7 @@ const SUB_REGIONS_BY_REGION = {
   'east-asia': ['japan-seto-inland-sea', 'japan-tokyo-sagami-bay', 'japan-ise-shima', 'japan-kyushu-yakushima', 'japan-okinawa-kerama', 'japan-southern-ryukyu', 'hong-kong-harbour-south-coast', 'hong-kong-sai-kung-geopark', 'hong-kong-western-islands', 'south-korea-busan-south-coast', 'south-korea-jeju', 'taiwan-north-coast', 'taiwan-penghu', 'taiwan-south-coast', 'china-hainan'],
   'pacific-ocean': ['french-polynesia-society-islands', 'french-polynesia-tuamotu', 'french-polynesia-marquesas', 'french-polynesia-austral', 'fiji-mamanuca', 'fiji-yasawa', 'fiji-main-islands-lau', 'tonga', 'cook-islands', 'samoa', 'new-caledonia-southern-lagoon', 'new-caledonia-loyalty-islands', 'vanuatu', 'solomon-islands', 'papua-new-guinea', 'palau', 'marshall-islands-expeditions', 'kiribati-expeditions', 'hawaii', 'australia-queensland', 'australia-east-coast', 'new-zealand', 'galapagos-ecuador', 'mexican-pacific', 'us-pacific-coast', 'canada-pacific-coast', 'alaska-pacific-coast'],
   'arabian-gulf': ['oman-muscat-coastal-bays', 'oman-daymaniyat-islands', 'oman-musandam', 'oman-sur-eastern-coast', 'oman-dhofar-southern-coast', 'uae-dubai', 'uae-abu-dhabi', 'uae-al-dhafra', 'uae-ras-al-khaimah', 'uae-gulf-of-oman', 'qatar', 'bahrain', 'kuwait', 'saudi-arabia-gulf-coast'],
+  'northern-europe': ['ne-baltic-sea', 'ne-british-isles', 'ne-greenland', 'ne-iberia', 'ne-iceland', 'ne-the-netherlands', 'ne-northern-france', 'ne-scandinavia'],
   arctic: ['greenland', 'svalbard', 'northern-norway', 'canadian-arctic', 'northwest-passage', 'arctic-alaska', 'iceland', 'jan-mayen', 'north-atlantic-extensions', 'russian-arctic', 'alaska-yacht-charter', 'canada-yacht-charter', 'arctic-canada-expedition', 'pacific-northwest-alaska-corridor'],
 };
 
