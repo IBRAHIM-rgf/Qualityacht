@@ -5,6 +5,7 @@ import Link from 'next/link';
 import VideoHero from '@/components/vibe/VideoHero';
 import CentralAmericaRegions from './CentralAmericaRegions';
 import CentralAmericaRegionCards from './CentralAmericaRegionCards';
+import CentralAmericaCta from './CentralAmericaCta';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/central-america');
@@ -48,6 +49,8 @@ export default function Page() {
       <CentralAmericaRegions />
       {/* Liste des bateaux en bas de page retiree (client 2026-12-07), comme Caribbean :
           les bateaux sont dans les pages des cases. */}
+      {/* Image du bas + CTA (client 2026-12-08), comme Arctic. */}
+      <CentralAmericaCta />
     </>
   );
 }
