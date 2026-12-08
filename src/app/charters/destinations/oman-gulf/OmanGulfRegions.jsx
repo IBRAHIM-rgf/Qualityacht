@@ -14,7 +14,6 @@ import { MapPin } from 'lucide-react';
 import { RevealBlock } from '../caribbean-v15/CaribbeanV15Base';
 import { OMAN_GULF_GROUPS } from './omanGulfGroups';
 
-const BG = '/media/client/2026-12-08/oman-gulf/gulf-mosque.webp';
 
 function Group({ group }) {
   const [open, setOpen] = useState(true);
@@ -48,13 +47,11 @@ function Group({ group }) {
 
 export default function OmanGulfRegions() {
   return (
-    <section className="relative overflow-hidden px-4 md:px-16 py-12 md:py-20">
+    <section className="relative overflow-hidden bg-[#26272a] px-4 md:px-16 py-12 md:py-20">
       <style>{`
         .reveal-up { opacity: 0; transform: translateY(40px); transition: opacity 2.8s ease, transform 2.8s ease; }
         .reveal-up.revealed { opacity: 1; transform: translateY(0); }
       `}</style>
-      <Image src={BG} alt="" fill className="object-cover" sizes="100vw" />
-      <div aria-hidden className="absolute inset-0 bg-[#26272a]/85" />
       <div className="relative max-w-7xl mx-auto">
         <RevealBlock label="Oman & The Gulf" title="Yacht Charter Destinations" />
         {/* Derniere ligne centree, comme les autres grilles « Destinations by Region ». */}

@@ -2,7 +2,7 @@
 
 // Cases « Oman & The Gulf » (client 2026-12-08) : 2 rectangles cote a cote, grille
 // 12 colonnes (6/12 + 6/12), espace 4 px, fond #1a1d21. Photo floue du client au repos puis
-// reelle, nom en bas a gauche. Telephone : 1 colonne.
+// reelle, nom en bas a gauche. Chaque case ouvre la page de ses bateaux. Telephone : 1 colonne.
 import { CloudSection, RevealBlock, DestCard } from '../caribbean-v15/CaribbeanV15Base';
 
 const D = '/media/client/2026-12-08/oman-gulf';
@@ -24,7 +24,7 @@ export default function OmanGulfRegionCards() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-1 bg-[#1a1d21]">
             {CARDS.map((c, i) => (
               <div key={c.slug} className="md:col-span-6">
-                <DestCard index={i} name={c.name} sizeClass="w-full aspect-[2/1]"
+                <DestCard index={i} name={c.name} href={`/charters/destinations/oman-gulf/${c.slug}`} sizeClass="w-full aspect-[2/1]"
                   image={`${D}/${c.slug}-filtered.webp`} imageOld={`${D}/${c.slug}.webp`} />
               </div>
             ))}
