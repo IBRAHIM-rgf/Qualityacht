@@ -4,6 +4,7 @@
 // titre adapte aux Bahamas, meme presentation que la page Pet-Friendly Caraibes.
 import { seo } from '@/lib/seoMeta';
 import PetFriendlyIntro from '../PetFriendlyIntro';
+import PetCompanions from '../_companions/PetCompanions';
 
 export const metadata = {
   ...seo('/charters/pet-friendly/bahamas'),
@@ -23,6 +24,8 @@ export default function PetFriendlyBahamasPage() {
         // Ancienne photo du hero, remise juste sous le hero (client 2026-10-05).
         afterHeroImage={{ src: '/media/client/pet-friendly/2026-10-01/hero-beach-dogs.webp', alt: 'Young man standing in the sea at dusk with two white dogs' }}
       />
+      {/* Onboard Companions + planisphere (client 2026-12-09), apres How to Book et ses boutons. */}
+      <PetCompanions />
     </main>
   );
 }
