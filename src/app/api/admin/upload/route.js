@@ -1,7 +1,7 @@
 // src/app/api/admin/upload/route.js — Import de photos depuis l'ordinateur (client 2026-10-29).
 // Le navigateur envoie la photo directement vers Vercel Blob (pas de limite de taille
 // des fonctions) ; cette route ne fait que delivrer le jeton d'envoi, et seulement a
-// une session d'administration valide. Photos publiques, rangees sous yachts/.
+// une session d'administration valide. Photos publiques, rangees sous yachts/ (et pets/ pour les cartes Pet-Friendly).
 
 import { guardAdminRoute } from '@/lib/adminAuth';
 
@@ -20,7 +20,8 @@ export async function POST(request) {
       body,
       request,
       onBeforeGenerateToken: async (pathname) => {
-        if (!pathname.startsWith('yachts/')) throw new Error('bad_path');
+        // pets/ : photos des cartes « Onboard Companions » (pages Pet-Friendly, client 2026-12-09).
+        if (!pathname.startsWith('yachts/') && !pathname.startsWith('pets/')) throw new Error('bad_path');
         return {
           allowedContentTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
           maximumSizeInBytes: 30 * 1024 * 1024,
