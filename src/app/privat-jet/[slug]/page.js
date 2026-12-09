@@ -47,6 +47,11 @@ function categoryRank(label) {
   if (l.includes('medium & light')) return 3.5;
   if (l.includes('light jets')) return 4;
   if (l.includes('stol')) return 5;
+  // Arctique, Antarctique, Oman, Europe du Nord (client 2026-12-09).
+  if (l.includes('small aircraft')) return 5;
+  if (l.includes('ski-equipped')) return 5.5;
+  if (l.includes('helicopter')) return 6;
+  if (l.includes('military')) return 7;
   return 99;
 }
 function groupAirports(airports) {
