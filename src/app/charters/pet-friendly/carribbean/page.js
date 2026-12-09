@@ -21,6 +21,8 @@ import { useEffect, useRef, useState } from 'react';
 import { MapPin, X } from 'lucide-react';
 import { ISLANDS } from '../../../test-region-map/map-data';
 import { WORLD_MAP_OPTIONS, fitWholeWorld, darkMapCss } from '@/lib/darkWorldMap';
+import PetCompanions from '../_companions/PetCompanions';
+import PetEntryMap from '../_companions/PetEntryMap';
 
 // Coordonnées d'une île par son nom (depuis map-data.js).
 // Fallback défensif (ISLANDS || []) — évite un crash si l'import n'est pas
@@ -791,28 +793,10 @@ export default function PetFriendlyCaribbeanPage() {
           </div>
         </div>
 
-        {/* ══ BANDE PHOTO ══
-            Les trois autres photos fournies par la cliente, a la place laissee
-            libre par le bandeau video retire. Purement illustratif. */}
-        <div className="bg-[#26272a] px-5 md:px-20 pb-14 md:pb-20">
-          <div className="max-w-5xl mx-auto grid grid-cols-3 gap-3 md:gap-4">
-            {[
-              { src: '/media/client/pet-friendly/paddle.webp', alt: 'Two dogs sitting on a paddleboard in clear water' },
-              { src: '/media/client/pet-friendly/chiot-coucher.webp', alt: 'Puppy asleep on a yacht deck at sunset' },
-              { src: '/media/client/pet-friendly/nage.webp', alt: 'Dog swimming in clear green water' },
-            ].map((photo) => (
-              <div key={photo.src} className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#C0C0C0]/20 bg-[#2e2f32]">
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 768px) 33vw, 300px"
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+        {/* ══ ONBOARD COMPANIONS (client 2026-12-09) : Dogs, les 3 photos du site
+            (paddle, chiot, nage — deplacees ici, entre chiens et chats), Cats.
+            Composant commun a toutes les pages Pet-Friendly. */}
+        <PetCompanions showMap={false} />
 
         {/* ══ CARIBBEAN ISLANDS — rectangles 4 + 4 (8 cards) ══ */}
         <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16">
@@ -862,6 +846,9 @@ export default function PetFriendlyCaribbeanPage() {
             </div>
           </div>
         </CloudSection>
+
+        {/* ══ PLANISPHERE des regles d'entree (client 2026-12-09), avant « Bring Them Along » ══ */}
+        <PetEntryMap />
 
         {/* ══ BANDEAU st-barth + CTA — filtré au début, original à la fin ══ */}
         <StBarthBandeau>
