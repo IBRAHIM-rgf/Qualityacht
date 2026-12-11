@@ -8,6 +8,7 @@ import { GROUPS, groupSlug } from './charters/destinations/bahamas/bahamasGroups
 import { IO_GROUPS } from './charters/destinations/indian-ocean/indianOceanGroups';
 import { ARCTIC_GROUPS } from './charters/destinations/arctic/arcticGroups';
 import { CENTRAL_AMERICA_GROUPS } from './charters/destinations/central-america/centralAmericaGroups';
+import { EAST_ASIA_GROUPS } from './charters/destinations/east-asia/eastAsiaGroups';
 import { NORTHERN_EUROPE_GROUPS } from './charters/destinations/arctic-northern-europe/northernEuropeGroups';
 import { OMAN_GULF_GROUPS, OMAN_GULF_COUNTRIES } from './charters/destinations/oman-gulf/omanGulfGroups';
 import { NA_GROUPS } from './charters/destinations/north-america/northAmericaGroups';
@@ -168,6 +169,7 @@ export default async function sitemap() {
     ...IO_GROUPS.map((g) => `/charters/destinations/indian-ocean/${g.slug}`),
     ...ARCTIC_GROUPS.map((g) => `/charters/destinations/arctic/${g.slug}`),
     ...CENTRAL_AMERICA_GROUPS.map((g) => `/charters/destinations/central-america/${g.slug}`),
+    ...EAST_ASIA_GROUPS.map((g) => `/charters/destinations/east-asia/${g.slug}`),
     ...NORTHERN_EUROPE_GROUPS.map((g) => `/charters/destinations/arctic-northern-europe/${g.slug}`),
     ...[...OMAN_GULF_COUNTRIES, ...OMAN_GULF_GROUPS].map((g) => `/charters/destinations/oman-gulf/${g.slug}`),
     ...Object.keys(SILO).map((s) => `/halal-yacht-charter/${s}`),
