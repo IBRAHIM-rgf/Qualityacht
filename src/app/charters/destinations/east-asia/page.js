@@ -1,12 +1,14 @@
-// /charters/destinations/east-asia — bateaux publies dans l'admin avec la region « east-asia »
-// cochee (client 2026-11-01, comme Caribbean et Bahamas).
+// /charters/destinations/east-asia — cases East Asia (client 2026-12-11) : chaque case ouvre
+// la page de ses bateaux (admin : region « east-asia » + sous-regions du pays).
+// Pas de liste de bateaux en bas de page (regle du client pour les pages destination,
+// 2026-12-08) : les bateaux sont dans les pages des cases.
 import { seo } from '@/lib/seoMeta';
-import RegionYachtsPage from '../_shared/RegionYachtsPage';
+import EastAsiaRegionCards from './EastAsiaRegionCards';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/east-asia');
 export const dynamic = 'force-dynamic';
 
 export default function Page() {
-  return <RegionYachtsPage region="east-asia" />;
+  return <EastAsiaRegionCards />;
 }
