@@ -4,6 +4,7 @@ import VideoHero from '@/components/vibe/VideoHero';
 import OmanGulfRegionCards from './OmanGulfRegionCards';
 import OmanGulfRegions from './OmanGulfRegions';
 import DestinationCta from '../_shared/DestinationCta';
+import OmanGulfEclat from './OmanGulfEclat';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/oman-gulf');
@@ -44,6 +45,8 @@ export default function Page() {
           </div>
         </VideoHero>
       </div>
+      {/* Eclat (cartes flottantes), comme l'Arctic : juste sous le hero (client 2026-12-11). */}
+      <OmanGulfEclat />
       <OmanGulfRegionCards />
       <OmanGulfRegions />
       {/* Image du bas + CTA (client 2026-12-08) : photo de la mosquee du client. */}
