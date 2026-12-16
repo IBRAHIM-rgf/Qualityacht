@@ -1,8 +1,9 @@
 'use client';
 
-// Cases « South East Asia » (client 2026-12-16) : 3 cases, grille 4 colonnes (12 colonnes CSS),
+// Cases « South East Asia » (client 2026-12-16) : 6 cases, grille 4 colonnes (12 colonnes CSS),
 // espace 4 px, fond #1a1d21, sans case vide.
 //   Ligne 1 : Philippines (1/4, carre) | Borneo (2/4, rectangle) | Thailand (1/4, carre)
+//   Ligne 2 : Malaysia (1/4, carre) | Vietnam (1/4, carre) | Myanmar (2/4, rectangle)
 // Photo floue au repos puis reelle (systeme des autres grilles), nom en bas a gauche.
 // Telephone : 1 colonne. Chaque case ouvre sa page avec les bateaux du pays.
 import { CloudSection, RevealBlock, DestCard } from '../caribbean-v15/CaribbeanV15Base';
@@ -14,6 +15,9 @@ const LAYOUT = {
   philippines: { span: 'md:col-span-3', size: SQUARE },
   borneo: { span: 'md:col-span-6', size: RECT },
   thailand: { span: 'md:col-span-3', size: SQUARE },
+  malaysia: { span: 'md:col-span-3', size: SQUARE },
+  vietnam: { span: 'md:col-span-3', size: SQUARE },
+  myanmar: { span: 'md:col-span-6', size: RECT },
 };
 
 export default function SouthEastAsiaRegionCards() {

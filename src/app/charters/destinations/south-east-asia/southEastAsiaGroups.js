@@ -10,4 +10,7 @@ export const SOUTH_EAST_ASIA_GROUPS = [
   { slug: 'philippines', name: 'Philippines', ...ph('philippines'), keys: ['sea-philippines'], places: ['Philippines'] },
   { slug: 'borneo', name: 'Borneo', ...ph('borneo'), keys: ['sea-borneo'], places: ['Borneo'] },
   { slug: 'thailand', name: 'Thailand', ...ph('thailand'), keys: ['sea-thailand'], places: ['Thailand'] },
+  { slug: 'malaysia', name: 'Malaysia', ...ph('malaysia'), keys: ['sea-malaysia'], places: ['Malaysia'] },
+  { slug: 'vietnam', name: 'Vietnam', ...ph('vietnam'), keys: ['sea-vietnam'], places: ['Vietnam'] },
+  { slug: 'myanmar', name: 'Myanmar', ...ph('myanmar'), keys: ['sea-myanmar'], places: ['Myanmar'] },
 ];
