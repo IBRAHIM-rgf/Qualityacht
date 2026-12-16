@@ -5,7 +5,7 @@
 import { notFound } from 'next/navigation';
 import SubregionClient from '../../carabbean/_shared/SubregionClient';
 import { IO_GROUPS, IO_CARD_PHOTO } from '../indianOceanGroups';
-import { fetchVisibleYachtsForSubRegion } from '@/lib/yachts';
+import { fetchTaggedYachtsForSubRegion } from '@/lib/yachts';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +36,7 @@ export default async function IndianOceanRegionPage({ params }) {
   };
   // Bateaux reactives (client 2026-11-16) : bateaux publies de la sous-region.
   try {
-    const { yachts, totalYachts } = await fetchVisibleYachtsForSubRegion('indian-ocean', g.key);
+    const { yachts, totalYachts } = await fetchTaggedYachtsForSubRegion('indian-ocean', g.key);
     return <SubregionClient {...config} initialData={yachts} totalYachts={totalYachts} />;
   } catch (error) {
     console.error('Indian Ocean region page error:', error);
