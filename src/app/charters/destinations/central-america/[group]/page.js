@@ -5,7 +5,7 @@
 import { notFound } from 'next/navigation';
 import SubregionClient from '../../carabbean/_shared/SubregionClient';
 import { CENTRAL_AMERICA_GROUPS } from '../centralAmericaGroups';
-import { fetchVisibleYachtsForSubRegion } from '@/lib/yachts';
+import { fetchTaggedYachtsForSubRegion } from '@/lib/yachts';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +36,7 @@ export default async function CentralAmericaCountryPage({ params }) {
   };
   try {
     // Plusieurs sous-regions par pays (ex. Panama Caribbean + Pacific) : bateaux reunis, sans doublon.
-    const lists = await Promise.all(g.keys.map((k) => fetchVisibleYachtsForSubRegion('central-america', k)));
+    const lists = await Promise.all(g.keys.map((k) => fetchTaggedYachtsForSubRegion('central-america', k)));
     const seen = new Set();
     const yachts = lists.flatMap((l) => l.yachts || []).filter((y) => !seen.has(y.id) && seen.add(y.id));
     return <SubregionClient {...config} initialData={yachts} totalYachts={yachts.length} />;
