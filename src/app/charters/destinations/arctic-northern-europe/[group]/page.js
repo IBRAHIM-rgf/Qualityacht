@@ -5,7 +5,7 @@
 import { notFound } from 'next/navigation';
 import SubregionClient from '../../carabbean/_shared/SubregionClient';
 import { NORTHERN_EUROPE_GROUPS } from '../northernEuropeGroups';
-import { fetchVisibleYachtsForSubRegion } from '@/lib/yachts';
+import { fetchTaggedYachtsForSubRegion } from '@/lib/yachts';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +36,7 @@ export default async function NorthernEuropeGroupPage({ params }) {
   };
   try {
     // Une sous-region par case.
-    const lists = await Promise.all([fetchVisibleYachtsForSubRegion('northern-europe', g.key)]);
+    const lists = await Promise.all([fetchTaggedYachtsForSubRegion('northern-europe', g.key)]);
     const seen = new Set();
     const yachts = lists.flatMap((l) => l.yachts || []).filter((y) => !seen.has(y.id) && seen.add(y.id));
     return <SubregionClient {...config} initialData={yachts} totalYachts={yachts.length} />;
