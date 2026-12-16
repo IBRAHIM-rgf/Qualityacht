@@ -591,13 +591,16 @@ function yachtFromSelection(s) {
  * Fallback : si la BDD ne contient aucune sélection, retourne tous les yachts de la région
  * (cohérent avec le comportement de fetchVisibleYachts).
  */
-async function fetchVisibleYachtsForSubRegionUncached(region, subRegion) {
+async function fetchVisibleYachtsForSubRegionUncached(region, subRegion, strict = false) {
+  // strict (client 2026-12-16, « les bateaux dans les bonnes cases ») : uniquement les
+  // bateaux coches sur cette sous-region dans l'admin, jamais le repli sur toute la region.
+  const EMPTY = { yachts: [], totalYachts: 0, filters: {} };
   try {
     const selections = await getYachtSelections();
 
     // Pas de sélection en BDD → fallback : tous les yachts Ankor pour la région
     if (!selections || selections.length === 0) {
-      return await fetchYachtsForDestination(region);
+      return strict ? EMPTY : await fetchYachtsForDestination(region);
     }
 
     // IDs des yachts visibles taggés sur cette région.
@@ -611,7 +614,7 @@ async function fetchVisibleYachtsForSubRegionUncached(region, subRegion) {
 
     // Aucun yacht taggé → fallback : tous les yachts visibles de la région
     if (matchingSelections.length === 0) {
-      return await fetchVisibleYachtsForDestination(region);
+      return strict ? EMPTY : await fetchVisibleYachtsForDestination(region);
     }
 
     const visibleIds = new Set(matchingSelections.map(s => s.yacht_id));
@@ -657,7 +660,7 @@ async function fetchVisibleYachtsForSubRegionUncached(region, subRegion) {
     };
   } catch (error) {
     console.error("Erreur fetchVisibleYachtsForSubRegion:", error);
-    return await fetchYachtsForDestination(region);
+    return strict ? EMPTY : await fetchYachtsForDestination(region);
   }
 }
 
@@ -761,5 +764,13 @@ export const fetchVisibleYachtsForDestination = unstable_cache(
 export const fetchVisibleYachtsForSubRegion = unstable_cache(
   async (region, subRegion) => slimForCache(await fetchVisibleYachtsForSubRegionUncached(region, subRegion)),
   ['fetchVisibleYachtsForSubRegion'],
+  { revalidate: YACHTS_CACHE_SECONDS, tags: [YACHTS_CACHE_TAG] }
+);
+
+// Pages des cases (client 2026-12-16) : seulement les bateaux coches sur la sous-region
+// dans l'admin. Aucun repli : une case sans bateau coche affiche « No yachts found ».
+export const fetchTaggedYachtsForSubRegion = unstable_cache(
+  async (region, subRegion) => slimForCache(await fetchVisibleYachtsForSubRegionUncached(region, subRegion, true)),
+  ['fetchTaggedYachtsForSubRegion'],
   { revalidate: YACHTS_CACHE_SECONDS, tags: [YACHTS_CACHE_TAG] }
 );
