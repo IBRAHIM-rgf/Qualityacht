@@ -5,7 +5,7 @@
 import { notFound } from 'next/navigation';
 import SubregionClient from '../../carabbean/_shared/SubregionClient';
 import { ARCTIC_GROUPS, ARCTIC_CARD_PHOTO } from '../arcticGroups';
-import { fetchVisibleYachtsForSubRegion } from '@/lib/yachts';
+import { fetchTaggedYachtsForSubRegion } from '@/lib/yachts';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +35,7 @@ export default async function ArcticRegionPage({ params }) {
     titleLgClass: g.name.length > 20 ? 'lg:text-5xl' : 'lg:text-7xl',
   };
   try {
-    const { yachts, totalYachts } = await fetchVisibleYachtsForSubRegion('arctic', g.key);
+    const { yachts, totalYachts } = await fetchTaggedYachtsForSubRegion('arctic', g.key);
     return <SubregionClient {...config} initialData={yachts} totalYachts={totalYachts} />;
   } catch (error) {
     console.error('Arctic region page error:', error);
