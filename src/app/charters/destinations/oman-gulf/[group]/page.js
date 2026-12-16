@@ -5,7 +5,7 @@
 import { notFound } from 'next/navigation';
 import SubregionClient from '../../carabbean/_shared/SubregionClient';
 import { OMAN_GULF_GROUPS, OMAN_GULF_COUNTRIES } from '../omanGulfGroups';
-import { fetchVisibleYachtsForSubRegion } from '@/lib/yachts';
+import { fetchTaggedYachtsForSubRegion } from '@/lib/yachts';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,7 +38,7 @@ export default async function OmanGulfGroupPage({ params }) {
   };
   try {
     // Une ou plusieurs sous-regions par page : bateaux reunis, sans doublon.
-    const lists = await Promise.all((g.keys || [g.key]).map((k) => fetchVisibleYachtsForSubRegion('arabian-gulf', k)));
+    const lists = await Promise.all((g.keys || [g.key]).map((k) => fetchTaggedYachtsForSubRegion('arabian-gulf', k)));
     const seen = new Set();
     const yachts = lists.flatMap((l) => l.yachts || []).filter((y) => !seen.has(y.id) && seen.add(y.id));
     return <SubregionClient {...config} initialData={yachts} totalYachts={yachts.length} />;
