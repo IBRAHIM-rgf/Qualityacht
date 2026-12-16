@@ -5,7 +5,7 @@
 import { notFound } from 'next/navigation';
 import SubregionClient from '../../carabbean/_shared/SubregionClient';
 import { NA_GROUPS, NA_CARD_PHOTO } from '../northAmericaGroups';
-import { fetchVisibleYachtsForSubRegion } from '@/lib/yachts';
+import { fetchTaggedYachtsForSubRegion } from '@/lib/yachts';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +36,7 @@ export default async function NorthAmericaRegionPage({ params }) {
     titleLgClass: g.name.length > 20 ? 'lg:text-5xl' : 'lg:text-7xl',
   };
   try {
-    const { yachts, totalYachts } = await fetchVisibleYachtsForSubRegion('north-america', g.key);
+    const { yachts, totalYachts } = await fetchTaggedYachtsForSubRegion('north-america', g.key);
     return <SubregionClient {...config} initialData={yachts} totalYachts={totalYachts} />;
   } catch (error) {
     console.error('North America region page error:', error);
