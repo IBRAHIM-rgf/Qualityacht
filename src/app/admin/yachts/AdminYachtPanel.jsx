@@ -133,6 +133,9 @@ const SUB_REGION_LABELS = {
   'sea-philippines': 'Philippines',
   'sea-borneo': 'Borneo',
   'sea-thailand': 'Thailand',
+  'sea-malaysia': 'Malaysia',
+  'sea-vietnam': 'Vietnam',
+  'sea-myanmar': 'Myanmar',
   // East Asia (client 2026-12-09) : 21 destinations du client (PDF « east-asia-yacht-charter-destinations »).
   'japan-okinawa-ryukyu': 'Japan — Okinawa & Ryukyu Islands',
   'japan-seto-inland-sea': 'Japan — Seto Inland Sea',
@@ -231,7 +234,7 @@ const SUB_REGIONS_BY_REGION = {
   'indian-ocean': ['maldives', 'seychelles', 'mascarene-islands', 'madagascar', 'mozambique', 'tanzania-east-africa', 'sri-lanka', 'arabian-sea-gulf-of-oman'],
   antarctica: ['argentina', 'chile', 'antarctica-peninsula-region', 'falkland-islands', 'south-georgia-sandwich'],
   'central-america': ['belize', 'costa-rica-north-pacific', 'costa-rica-central-south-pacific', 'panama-caribbean', 'panama-pacific', 'honduras', 'guatemala', 'nicaragua', 'el-salvador', 'brazil-costa-verde', 'brazil-rio-coast', 'brazil-sao-paulo-coast', 'brazil-bahia', 'brazil-special-expeditions'],
-  'south-east-asia': ['sea-philippines', 'sea-borneo', 'sea-thailand'],
+  'south-east-asia': ['sea-philippines', 'sea-borneo', 'sea-thailand', 'sea-malaysia', 'sea-vietnam', 'sea-myanmar'],
   'east-asia': ['japan-okinawa-ryukyu', 'japan-seto-inland-sea', 'japan-tokyo-kanto', 'japan-kyushu', 'japan-hokkaido', 'hong-kong-island-victoria-harbour', 'hong-kong-sai-kung-eastern-waters', 'hong-kong-lantau-western-waters', 'hong-kong-lamma-southern-islands', 'hong-kong-cross-boundary-routes', 'china-hainan-sanya', 'china-hainan-east-northeast', 'china-guangdong-greater-bay-area', 'china-macao-connection', 'china-fujian-coast', 'taiwan-penghu', 'taiwan-south-coast', 'taiwan-eastern-coast', 'south-korea-jeju', 'south-korea-southern-coast', 'south-korea-yellow-sea'],
   'pacific-ocean': ['french-polynesia-society-islands', 'french-polynesia-tuamotu', 'french-polynesia-marquesas', 'french-polynesia-austral', 'fiji-mamanuca', 'fiji-yasawa', 'fiji-main-islands-lau', 'tonga', 'cook-islands', 'samoa', 'new-caledonia-southern-lagoon', 'new-caledonia-loyalty-islands', 'vanuatu', 'solomon-islands', 'papua-new-guinea', 'palau', 'marshall-islands-expeditions', 'kiribati-expeditions', 'hawaii', 'australia-queensland', 'australia-east-coast', 'new-zealand', 'galapagos-ecuador', 'mexican-pacific', 'us-pacific-coast', 'canada-pacific-coast', 'alaska-pacific-coast'],
   'arabian-gulf': ['oman-muscat-coastal-bays', 'oman-daymaniyat-islands', 'oman-musandam', 'oman-sur-eastern-coast', 'oman-dhofar-southern-coast', 'uae-dubai', 'uae-abu-dhabi', 'uae-al-dhafra', 'uae-ras-al-khaimah', 'uae-gulf-of-oman', 'qatar', 'bahrain', 'kuwait', 'saudi-arabia-gulf-coast'],
