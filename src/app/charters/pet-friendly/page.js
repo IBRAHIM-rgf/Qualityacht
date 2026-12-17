@@ -1,6 +1,7 @@
 import { seo } from '@/lib/seoMeta';
 import ItemsGrid from "../../components/ItemsGrid";
 import { destinations } from "../destinationsData";
+import { PET_DESTINATIONS } from "./petDestinations";
 
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
@@ -16,6 +17,8 @@ const PET_GUIDES = {
   "Caraïbes": "/charters/pet-friendly/carribbean",
   // Page Pet-Friendly Bahamas (client 2026-10-01).
   Bahamas: "/charters/pet-friendly/bahamas",
+  // Pages Pet-Friendly des autres destinations (client 2026-12-17).
+  ...Object.fromEntries(PET_DESTINATIONS.map((d) => [d.item, `/charters/pet-friendly/${d.slug}`])),
 };
 
 const petItems = destinations.map((d) =>

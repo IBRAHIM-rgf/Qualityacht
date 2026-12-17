@@ -36,6 +36,8 @@ export default function PetFriendlyIntro({
   // Photo seule sous le hero (client 2026-10-05 : l'ancienne photo du hero, gardee
   // sur la page Bahamas). { src, alt } ; defaut null = rien.
   afterHeroImage = null,
+  // Texte d'introduction propre a une destination (client 2026-12-17) ; defaut = texte d'origine.
+  intro = null,
 }) {
   return (
     <div className="bg-[#26272a] text-[#acb0cd]">
@@ -110,12 +112,16 @@ export default function PetFriendlyIntro({
               Pet-Friendly Luxury Yacht Charter
             </h2>
             <p className="text-lg md:text-2xl text-[#bd9973] italic mb-8">Your Companion, Welcome Aboard</p>
+            {intro ? (
+              <p className="text-base md:text-lg text-[#acb0cd] leading-relaxed">{intro}</p>
+            ) : (
             <p className="text-base md:text-lg text-[#acb0cd] leading-relaxed">
               For our most discerning clients, true luxury means never leaving family behind &mdash;
               including your <span className="text-[#bd9973] font-semibold">four-legged companions</span>.
               We curate pet-friendly superyacht charters that combine absolute comfort, discretion, and
               seamless logistics, so you and your pet can sail in complete ease.
             </p>
+            )}
           </div>
         </div>
       </section>
