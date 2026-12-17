@@ -20,7 +20,6 @@ const DESTINATIONS = [
   { value: 'indian-ocean', label: 'Indian Ocean' },
   { value: 'indonesia', label: 'Indonesia' },
   { value: 'north-america', label: 'North America' },
-  { value: 'pacific-ocean', label: 'Pacific Ocean' },
   { value: 'arabian-gulf', label: 'Oman Gulf' },
   { value: 'south-east-asia', label: 'South East Asia' },
   { value: 'west-mediterranean', label: 'Western Mediterranean' },
