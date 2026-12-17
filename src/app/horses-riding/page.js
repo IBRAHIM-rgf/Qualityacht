@@ -16,7 +16,6 @@ const HORSE_IMAGES = {
   'Indian Ocean': '/images/horse/horse india ocean.png',
   'Indonesia': '/images/horse/horse indonesia.png',
   'North America': '/images/horse/Horse nord american.png',
-  'Pacific Ocean': '/images/horse/horse pacific ocean.png',
   'Oman Gulf': '/images/horse/Horse oman gulf.png',
   'South East Asia': '/images/horse/horse south east asia.png',
   'Africa': '/images/horse/Horses caraibes.png',
