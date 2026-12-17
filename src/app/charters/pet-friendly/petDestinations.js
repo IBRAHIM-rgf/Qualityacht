@@ -42,11 +42,6 @@ export const PET_DESTINATIONS = [
     intro: 'From New England to the Pacific Northwest, North America is one of the easiest regions to cruise with a pet. In the United States, dogs need a CDC Dog Import Form receipt, a microchip and a minimum age of 6 months. Canada requires a rabies vaccination certificate with no quarantine, and in Mexico your pet is inspected on arrival at the port. We prepare the documents for every border on your route.',
   },
   {
-    slug: 'pacific-ocean', item: 'Pacific Ocean', title: 'Pacific Ocean',
-    subtitle: 'Island Hopping, Carefully Planned',
-    intro: 'The Pacific is breathtaking, and many of its islands protect their ecosystems with strict biosecurity rules. Hawaii and French Polynesia require quarantine or advance rabies titer tests, pets must stay confined on board in Vanuatu, Fiji no longer accepts cats and dogs arriving on vessels, and pets are forbidden in the Galápagos. We design an itinerary that keeps your companion with you and compliant at every stop.',
-  },
-  {
     slug: 'oman-gulf', item: 'Oman Gulf', title: 'Oman & The Gulf',
     subtitle: 'Desert Coasts, Together',
     intro: 'Dramatic fjords in Musandam and the calm waters off Dubai and Abu Dhabi are a memorable backdrop for you and your pet. Each Gulf country has its own import rules for dogs and cats, often including an import permit, a microchip and proof of rabies vaccination. We confirm the requirements for every port on your itinerary and handle the paperwork in advance.',
