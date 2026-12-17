@@ -27,7 +27,6 @@ export const WORLD_DESTINATIONS = [
   { title: 'Bahamas',               label: 'Bahamas',               coords: [24.7, -76.8],   anchor: 'Exumas',              ready: false },
   { title: 'Caraïbes',              label: 'Caribbean',             coords: [16.0, -66.0],   anchor: 'Lesser Antilles',     ready: true, region: 'caribbean' },
   { title: 'Central America',       label: 'Central America',       coords: [9.3, -82.2],    anchor: 'Bocas del Toro',      ready: false },
-  { title: 'Pacific Ocean',         label: 'Pacific Ocean',         coords: [-17.6, -149.4], anchor: 'French Polynesia',    ready: false },
   { title: 'Oceania',               label: 'Oceania',               coords: [-20.3, 148.9],  anchor: 'Whitsundays',         ready: false },
   { title: 'Indonesia',             label: 'Indonesia',             coords: [-8.4, 116.5],   anchor: 'Bali & Komodo',       ready: false },
   { title: 'South East Asia',       label: 'South East Asia',       coords: [8.0, 98.3],     anchor: 'Andaman Sea',         ready: false },
