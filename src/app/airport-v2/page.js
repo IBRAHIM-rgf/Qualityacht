@@ -45,7 +45,6 @@ const regions = [
   { name: 'Indian Ocean',           image: '/images/destinations/animals/Indian-Ocean.jpg',            groups: soon },
   { name: 'Indonesia',              image: '/images/destinations/animals/Indonesia.jpg',               groups: soon },
   { name: 'North America',          image: '/images/destinations/animals/Nord-America.jpg',            groups: soon },
-  { name: 'Pacific Ocean',          image: '/images/destinations/animals/Ocean-Pacific.jpeg',          groups: soon },
   { name: 'Oman Gulf',              image: '/images/destinations/animals/Oman-Gulf.jpeg',              groups: soon },
   { name: 'South East Asia',        image: '/images/destinations/animals/SOUTH-EAST-ASIA.jpeg',        groups: soon },
   { name: 'Western Mediterranean',  image: '/images/destinations/animals/Western-Mediterranean.webp',  groups: soon },
