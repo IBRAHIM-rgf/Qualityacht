@@ -20,14 +20,23 @@ const DESTINATIONS = [
   { value: '', label: 'All destinations', hidden: true },
   // Clic sur « All destinations » -> page Destinations (client 2026-11-03).
   { value: 'all', label: 'All destinations' },
-  { value: 'caribbean', label: 'Caribbean' },
+  // Une destination choisie mene a sa page destination (`page`), plus a /yachts (client 2026-12-17).
+  { value: 'caribbean', label: 'Caribbean', page: '/charters/destinations/caribbean-v15' },
   // Bahamas (client 2026-10-06).
-  { value: 'bahamas', label: 'Bahamas' },
+  { value: 'bahamas', label: 'Bahamas', page: '/charters/destinations/bahamas' },
   // North America (client 2026-11-02).
-  { value: 'north-america', label: 'North America' },
+  { value: 'north-america', label: 'North America', page: '/charters/destinations/north-america' },
   // Antarctica et Arctic (client 2026-11-25).
-  { value: 'antarctica', label: 'Antarctica' },
-  { value: 'arctic', label: 'Arctic' },
+  { value: 'antarctica', label: 'Antarctica', page: '/charters/destinations/antarctica' },
+  { value: 'arctic', label: 'Arctic', page: '/charters/destinations/arctic' },
+  // Destinations avec leur page a cases (client 2026-12-17).
+  { value: 'central-america', label: 'Central America', page: '/charters/destinations/central-america' },
+  { value: 'northern-europe', label: 'Northern Europe', page: '/charters/destinations/arctic-northern-europe' },
+  { value: 'oman-gulf', label: 'Oman & The Gulf', page: '/charters/destinations/oman-gulf' },
+  { value: 'indian-ocean', label: 'Indian Ocean', page: '/charters/destinations/indian-ocean' },
+  { value: 'east-asia', label: 'East Asia', page: '/charters/destinations/east-asia' },
+  { value: 'south-east-asia', label: 'South East Asia', page: '/charters/destinations/south-east-asia' },
+  { value: 'indonesia', label: 'Indonesia', page: '/charters/destinations/indonesia' },
 ];
 
 const GUESTS = [
@@ -80,9 +89,11 @@ export default function HeroQuickSearch({ variant = 'desktop' }) {
 
   // `action`/`method` assurent un repli natif si le JavaScript ne s'execute pas :
   // le navigateur envoie alors les memes parametres en GET vers /yachts.
+  // Destination choisie -> sa page destination (client 2026-12-17) ; sinon /yachts filtre.
   const onSubmit = (e) => {
     e.preventDefault();
-    router.push(href);
+    const page = DESTINATIONS.find((d) => d.value === destination)?.page;
+    router.push(page || href);
   };
 
   // Les deux variantes sont presentes simultanement dans le HTML (l'une masquee en CSS) :
