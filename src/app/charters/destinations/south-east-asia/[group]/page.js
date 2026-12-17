@@ -28,7 +28,7 @@ export default async function SouthEastAsiaCountryPage({ params }) {
     name: g.name,
     heroImage: g.photo,
     heroImageOriginal: g.photo,
-    topIslands: g.places,
+    topIslands: g.places.map((p) => p[0]),
     fleetTitle: 'Yachts in South East Asia',
     hideCaribbeanDestination: true,
     guideArticle: '',
