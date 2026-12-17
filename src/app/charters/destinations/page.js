@@ -76,12 +76,6 @@ const destinations = [
     href: "/charters/destinations/north-america",
   },
   {
-    title: "Pacific Ocean",
-    description: "Wide ocean passages, coral atolls and anchorages far from anywhere.",
-    image: "/images/destinations/animals/Ocean-Pacific.jpeg",
-    href: "/charters/destinations/pacific-ocean",
-  },
-  {
     title: "Oman Gulf",
     description: "Desert cliffs meeting the sea, deep inlets and quiet overnight anchorages.",
     image: "/images/destinations/cards/oman-gulf-card.webp",
