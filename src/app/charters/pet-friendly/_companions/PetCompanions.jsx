@@ -183,6 +183,8 @@ export default function PetCompanions({ showMap = true }) {
   const [preview, setPreview] = useState('real');
   const [size, setSize] = useState('all');
   const [chosen, setChosen] = useState(() => new Set());
+  // Cadre admin replie par defaut : petit bouton « Admin » qui l'ouvre (client 2026-12-18).
+  const [adminOpen, setAdminOpen] = useState(false);
 
   useEffect(() => {
     let off = false;
@@ -331,8 +333,17 @@ export default function PetCompanions({ showMap = true }) {
       )}
 
       {/* ══ Outils admin (session admin uniquement) ══ */}
-      {admin && (
+      {/* Replie par defaut : bouton « Admin » ; le cadre s'ouvre au clic (client 2026-12-18). */}
+      {admin && !adminOpen && (
+        <button type="button" onClick={() => setAdminOpen(true)}
+          className={`fixed right-3.5 z-[61] rounded-full border border-[#C0C0C0]/40 bg-[#071e33]/95 px-3 py-1.5 text-xs text-[#e08a55] shadow-[0_4px_18px_rgba(0,0,0,0.5)] ${names.length ? 'bottom-24' : 'bottom-4'}`}>
+          Admin{dirty.size ? ` (${dirty.size})` : ''}
+        </button>
+      )}
+      {admin && adminOpen && (
         <div className={`fixed right-3.5 z-[61] max-w-[270px] rounded-lg border border-[#C0C0C0]/40 bg-[#071e33]/95 px-3 py-2.5 text-xs leading-relaxed text-[#cfd4d9] shadow-[0_4px_18px_rgba(0,0,0,0.5)] ${names.length ? 'bottom-24' : 'bottom-4'}`}>
+          <button type="button" onClick={() => setAdminOpen(false)} aria-label="Fermer"
+            className="float-right ml-2 text-[#9aa0a6] hover:text-white">✕</button>
           <b className="text-[#e08a55] font-semibold">Photos et textes (admin)</b>
           <div className="mt-1">Aperçu :{' '}
             {[['real', 'Réelle'], ['blur', 'Flou']].map(([k, l]) => (
