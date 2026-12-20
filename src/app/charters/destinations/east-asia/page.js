@@ -13,8 +13,8 @@ import DestinationCta from '../_shared/DestinationCta';
 export const metadata = seo('/charters/destinations/east-asia');
 export const dynamic = 'force-dynamic';
 
-// Hero video (client 2026-12-17).
-const HERO = '/media/client/2026-12-17/east-asia-hero';
+// Hero video (client 2026-12-17 ; nouvelle video 2026-12-20).
+const HERO = '/media/client/2026-12-20/east-asia-hero';
 
 export default function Page() {
   return (
@@ -46,8 +46,8 @@ export default function Page() {
         </VideoHero>
       </div>
       <EastAsiaRegionCards />
-      {/* Image du bas + CTA (client 2026-12-13 ; nouvelle photo 2026-12-17). */}
-      <DestinationCta photo="/media/client/2026-12-17/east-asia-cta/vietnam-fisherman-sunset.jpg" region="East Asia" />
+      {/* Image du bas + CTA (client 2026-12-13 ; nouvelles photos 2026-12-17 et 2026-12-20). */}
+      <DestinationCta photo="/media/client/2026-12-20/east-asia-cta/shanghai-pavilion-night.jpg" region="East Asia" />
     </>
   );
 }
