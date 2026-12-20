@@ -8,6 +8,7 @@ import { ISLANDS } from '../../../test-region-map/map-data';
 import CaribbeanShowcase from './CaribbeanShowcase';
 import { caribbeanCaseHref } from '../../_shared/caribbeanSubregions';
 import { WORLD_MAP_OPTIONS, fitWholeWorld, darkMapCss } from '@/lib/darkWorldMap';
+import { packRegionRows } from '../_shared/packRegionRows';
 
 // Coordonnées d'une île par son nom (depuis map-data.js).
 // Fallback défensif (ISLANDS || []) — évite un crash si l'import n'est pas
@@ -931,18 +932,11 @@ export default function CaribbeanV15Page({
         <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16" bg={grayClouds ? '/images/nuagesAncien.png' : '/images/services-bg.png'} gray={grayClouds}>
           <div className="max-w-7xl mx-auto">
             <RevealBlock label="Archipelagos" title="Destinations by Region" sub="Eight groups — over 700 islands" />
-            {/* Layout 3+3 puis les 2 derniers (Grand Cayman + Emerging) centres comme une paire */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6">
-              {islandGroups.slice(0, -2).map((group, i) => (
-                <div key={group.id}>
-                  <IslandGroup group={group} defaultOpen={i < 3} onIslandSelect={setActiveIsland} />
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 flex flex-wrap justify-center gap-x-12 gap-y-6">
-              {islandGroups.slice(-2).map((group) => (
-                <div key={group.id} className="w-full md:w-[calc((100%-3rem)/3)]">
-                  <IslandGroup group={group} defaultOpen={false} onIslandSelect={setActiveIsland} />
+            {/* Regions longues etalees sur 2 colonnes, grille pleine (client 2026-12-20 : pas de grande liste en colonne). */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
+              {packRegionRows(islandGroups, (g) => g.name === 'Leeward Antilles' || (islandGroups.length % 3 === 1 && g.name === 'Windward Islands')).map((group) => (
+                <div key={group.id} className={((g) => g.name === 'Leeward Antilles' || (islandGroups.length % 3 === 1 && g.name === 'Windward Islands'))(group) ? 'md:col-span-2' : ''}>
+                  <IslandGroup group={group} defaultOpen={islandGroups.indexOf(group) < 3} onIslandSelect={setActiveIsland} />
                 </div>
               ))}
             </div>
