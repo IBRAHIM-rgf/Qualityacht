@@ -393,7 +393,18 @@ export async function getTestYachts() {
 export async function getSelectionYachtFullByName(name) {
   try {
     const pattern = `%${name}%`;
-    const rows = await sql`
+    // Nom exact d'abord (bateaux visibles en priorite), sinon « contient » (client 2026-12-20) :
+    // evite que « ARCTIC » ouvre « ARCTIC WONDER ».
+    const exact = await sql`
+      SELECT *
+      FROM yacht_selections
+      WHERE LOWER(TRIM(yacht_name)) = LOWER(TRIM(${name}))
+         OR LOWER(TRIM(cached_data->>'name')) = LOWER(TRIM(${name}))
+         OR LOWER(TRIM(light_data->>'name')) = LOWER(TRIM(${name}))
+      ORDER BY is_visible DESC NULLS LAST
+      LIMIT 1
+    `;
+    const rows = exact.length ? exact : await sql`
       SELECT *
       FROM yacht_selections
       WHERE yacht_name ILIKE ${pattern}
