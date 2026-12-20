@@ -33,7 +33,9 @@ const REGIONS = [
   ] },
 ];
 
-function RegionGroup({ region, onSelect }) {
+// `wide` (client 2026-12-20) : region longue etalee sur toute la largeur ; ses sous-groupes
+// passent cote a cote (ou en lignes larges si un sous-groupe a beaucoup de lieux).
+function RegionGroup({ region, onSelect, wide = false }) {
   const [open, setOpen] = useState(true);
   return (
     <div className="border-b border-white/10">
@@ -48,7 +50,9 @@ function RegionGroup({ region, onSelect }) {
         <span className={`text-[#c2622a] transition-transform duration-300 text-2xl leading-none ${open ? 'rotate-180' : ''}`}>▾</span>
       </button>
       {open && (
-        <div className="pb-5 space-y-4">
+        <div className={wide && !region.subs.some(([, p]) => p.length > 8)
+          ? 'pb-5 grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-5 items-start'
+          : `pb-5 space-y-4 ${wide ? 'md:max-w-5xl md:mx-auto' : ''}`}>
           {region.subs.map(([sub, places]) => (
             <div key={sub}>
               <p className="text-center text-[10px] md:text-[11px] uppercase tracking-[0.22em] text-[#c2622a]/80 mb-2">{sub}</p>
@@ -82,16 +86,13 @@ export default function AntarcticaRegions() {
       <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16">
         <div className="max-w-7xl mx-auto">
           <RevealBlock label="Regions & Sub-Destinations" title="Destinations by Region" />
-          {/* 3 puis les 2 derniers centres en paire (comme Bahamas). */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
-            {REGIONS.slice(0, 3).map((r) => <RegionGroup key={r.name} region={r} onSelect={setActive} />)}
+          {/* Les 4 regions courtes sur une ligne, puis Antarctica (longue) etalee sur toute la
+              largeur en dessous (client 2026-12-20 : pas de grande liste en colonne). */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-6 items-start">
+            {REGIONS.filter((r) => r.name !== 'Antarctica').map((r) => <RegionGroup key={r.name} region={r} onSelect={setActive} />)}
           </div>
-          <div className="mt-6 flex flex-wrap justify-center items-start gap-x-12 gap-y-6">
-            {REGIONS.slice(3).map((r) => (
-              <div key={r.name} className="w-full md:w-[calc((100%-6rem)/3)]">
-                <RegionGroup region={r} onSelect={setActive} />
-              </div>
-            ))}
+          <div className="mt-6">
+            {REGIONS.filter((r) => r.name === 'Antarctica').map((r) => <RegionGroup key={r.name} region={r} onSelect={setActive} wide />)}
           </div>
         </div>
       </CloudSection>
