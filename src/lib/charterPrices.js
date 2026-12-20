@@ -74,7 +74,8 @@ export function formatPriceAmount(amount, currency = 'EUR') {
 }
 
 // Hours Charter (client 2026-11-07) : nombre d'heures au choix, de 1 h a 10 h.
-export const HOURS_CHOICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+// 12 h et 24 h ajoutees (client 2026-12-20).
+export const HOURS_CHOICES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 24];
 
 export function unitSuffix(unit, hours = null) {
   const h = Number(hours);
