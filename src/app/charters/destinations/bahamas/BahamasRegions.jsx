@@ -13,6 +13,7 @@ import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 import { GROUPS, CARDS, BAHAMAS_CARD_PHOTOS, groupSlug } from './bahamasGroups';
 import { IslandMapModal, CloudSection, RevealBlock, DestCard, caribbeanIslands, StBarthBandeau, FaqItem, faqItems } from '../caribbean-v15/CaribbeanV15Base';
+import { packRegionRows } from '../_shared/packRegionRows';
 
 const HERO = '/media/client/lydie/2026-09-27/bahamas-hero';
 
@@ -115,10 +116,11 @@ export function BahamasIslandsGrid({ sub = 'The most sought-after islands for lu
   );
 }
 
+// Regions longues : 2 colonnes (client 2026-12-20).
+const WIDE = ["The Exumas", "The Abacos", "Eleuthera & Harbour Island", "Îles du Sud / Out Islands"];
+
 export function BahamasDestinationsByRegion({ sub = '' } = {}) {
   const [activeIsland, setActiveIsland] = useState(null);
-  const main = GROUPS.slice(0, -2);
-  const last = GROUPS.slice(-2);
   return (
     <>
       <style>{`
@@ -128,16 +130,11 @@ export function BahamasDestinationsByRegion({ sub = '' } = {}) {
       <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16">
         <div className="max-w-7xl mx-auto">
           <RevealBlock label="Archipelagos" title="Destinations by Region" sub={sub} />
-          {/* 3 + 3 puis les 2 derniers centres en paire (comme la v15) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6">
-            {main.map((group, i) => (
-              <IslandGroup key={group.name} group={group} defaultOpen={i < 3} onIslandSelect={setActiveIsland} />
-            ))}
-          </div>
-          <div className="mt-6 flex flex-wrap justify-center gap-x-12 gap-y-6">
-            {last.map((group) => (
-              <div key={group.name} className="w-full md:w-[calc((100%-3rem)/3)]">
-                <IslandGroup group={group} defaultOpen={false} onIslandSelect={setActiveIsland} />
+          {/* Regions longues etalees sur 2 colonnes, grille pleine (client 2026-12-20 : pas de grande liste en colonne). */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
+            {packRegionRows(GROUPS, (g) => WIDE.includes(g.name)).map((group) => (
+              <div key={group.name} className={WIDE.includes(group.name) ? 'md:col-span-2' : ''}>
+                <IslandGroup group={group} defaultOpen={GROUPS.indexOf(group) < 3} onIslandSelect={setActiveIsland} />
               </div>
             ))}
           </div>
