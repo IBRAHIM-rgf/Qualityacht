@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 import { IslandMapModal, CloudSection, RevealBlock } from '../caribbean-v15/CaribbeanV15Base';
 import { NORTHERN_EUROPE_GROUPS } from './northernEuropeGroups';
+import { packRegionRows } from '../_shared/packRegionRows';
 
 function RegionGroup({ group, onSelect }) {
   const [open, setOpen] = useState(true);
@@ -39,6 +40,9 @@ function RegionGroup({ group, onSelect }) {
   );
 }
 
+// Regions longues : 2 colonnes (client 2026-12-20).
+const WIDE = ["British Isles"];
+
 export default function NorthernEuropeRegions() {
   const [active, setActive] = useState(null);
   return (
@@ -50,12 +54,10 @@ export default function NorthernEuropeRegions() {
       <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16">
         <div className="max-w-7xl mx-auto">
           <RevealBlock label="Northern Europe" title="Destinations by Region" />
+          {/* Regions longues etalees sur 2 colonnes, grille pleine (client 2026-12-20 : pas de grande liste en colonne). */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
-            {NORTHERN_EUROPE_GROUPS.slice(0, 6).map((g) => <RegionGroup key={g.slug} group={g} onSelect={setActive} />)}
-          </div>
-          <div className="mt-6 flex flex-wrap justify-center items-start gap-x-12 gap-y-6">
-            {NORTHERN_EUROPE_GROUPS.slice(6).map((g) => (
-              <div key={g.slug} className="w-full md:w-[calc((100%-6rem)/3)]">
+            {packRegionRows(NORTHERN_EUROPE_GROUPS, (g) => WIDE.includes(g.name)).map((g) => (
+              <div key={g.slug} className={WIDE.includes(g.name) ? 'md:col-span-2' : ''}>
                 <RegionGroup group={g} onSelect={setActive} />
               </div>
             ))}
