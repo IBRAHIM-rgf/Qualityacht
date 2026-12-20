@@ -10,6 +10,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { MapPin } from 'lucide-react';
 import { IslandMapModal, CloudSection, RevealBlock } from '../caribbean-v15/CaribbeanV15Base';
+import { packRegionRows } from '../_shared/packRegionRows';
 
 const REGIONS = [
   { name: 'Maldives', subs: [
@@ -78,6 +79,9 @@ function RegionGroup({ region, onSelect }) {
   );
 }
 
+// Regions longues : 2 colonnes (client 2026-12-20).
+const WIDE = ["Maldives", "Seychelles"];
+
 export default function IndianOceanRegions() {
   const [active, setActive] = useState(null);
   return (
@@ -89,8 +93,13 @@ export default function IndianOceanRegions() {
       <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16">
         <div className="max-w-7xl mx-auto">
           <RevealBlock label="Regions & Sub-Destinations" title="Destinations by Region" />
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-x-8 gap-y-6 items-start">
-            {REGIONS.map((r) => <RegionGroup key={r.name} region={r} onSelect={setActive} />)}
+          {/* Regions longues etalees sur 2 colonnes, grille pleine (client 2026-12-20 : pas de grande liste en colonne). */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
+            {packRegionRows(REGIONS, (r) => WIDE.includes(r.name)).map((r) => (
+              <div key={r.name} className={WIDE.includes(r.name) ? 'md:col-span-2' : ''}>
+                <RegionGroup region={r} onSelect={setActive} />
+              </div>
+            ))}
           </div>
         </div>
       </CloudSection>
