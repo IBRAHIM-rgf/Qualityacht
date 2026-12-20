@@ -15,6 +15,7 @@ import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 import { IslandMapModal, CloudSection, RevealBlock } from '../caribbean-v15/CaribbeanV15Base';
 import FeasibilityEnquiryModal from '../_shared/FeasibilityEnquiryModal';
+import { packRegionRows } from '../_shared/packRegionRows';
 
 const BESPOKE = { label: 'Request a Bespoke Charter', href: '/contact' };
 const AVAILABILITY = { label: 'Request Availability', href: '/contact' };
@@ -117,6 +118,9 @@ function DestinationInfo({ place }) {
   );
 }
 
+// Regions longues : 2 colonnes (client 2026-12-20).
+const WIDE = ["Costa Rica — North Pacific", "Panama — Pacific"];
+
 export default function CentralAmericaRegions() {
   const [active, setActive] = useState(null);
   const [enquiry, setEnquiry] = useState(null);
@@ -130,12 +134,10 @@ export default function CentralAmericaRegions() {
       <CloudSection className="bg-[#26272a] pt-28 pb-12 md:pt-32 md:pb-20 px-4 md:px-16">
         <div className="max-w-7xl mx-auto">
           <RevealBlock label="Central America" title="Destinations by Region" />
+          {/* Regions longues etalees sur 2 colonnes, grille pleine (client 2026-12-20 : pas de grande liste en colonne). */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
-            {REGIONS.slice(0, 12).map((r) => <RegionGroup key={r.name} region={r} onSelect={select} />)}
-          </div>
-          <div className="mt-6 flex flex-wrap justify-center items-start gap-x-12 gap-y-6">
-            {REGIONS.slice(12).map((r) => (
-              <div key={r.name} className="w-full md:w-[calc((100%-6rem)/3)]">
+            {packRegionRows(REGIONS, (r) => WIDE.includes(r.name)).map((r) => (
+              <div key={r.name} className={WIDE.includes(r.name) ? 'md:col-span-2' : ''}>
                 <RegionGroup region={r} onSelect={select} />
               </div>
             ))}
