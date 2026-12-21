@@ -72,7 +72,8 @@ const SeaMazeFrame = (
       <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-[#c2622a]" />SeaMaze Flex
     </span>
     <p className="trajan-regular text-[11px] xl:text-[13px] leading-snug xl:leading-relaxed tracking-[0.04em] text-[#acb0cd]">
-      Official Rental Partner — Your Yacht, Your Aqua-Karting Playground.
+      <span className={hl}>Official Rental Partner</span> — Your Yacht, Your{' '}
+      <span className={hl}>Aqua-Karting Playground</span>.
     </p>
   </div>
 );
