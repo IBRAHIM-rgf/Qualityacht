@@ -16,7 +16,8 @@ const RECT = 'aspect-[2/1]';
 const CARDS = [
   { slug: 'panama', name: 'Panama', span: 'md:col-span-6', size: RECT },
   { slug: 'nicaragua', name: 'Nicaragua', span: 'md:col-span-6', size: RECT },
-  { slug: 'costa-rica', name: 'Costa Rica', span: 'md:col-span-3', size: SQUARE },
+  // Cadrage sur la grenouille entiere (client 2026-12-21).
+  { slug: 'costa-rica', name: 'Costa Rica', span: 'md:col-span-3', size: SQUARE, position: '87% 50%' },
   { slug: 'el-salvador', name: 'El Salvador', span: 'md:col-span-6', size: RECT },
   { slug: 'belize', name: 'Belize', span: 'md:col-span-3', size: SQUARE },
   { slug: 'brazil', name: 'Brazil', span: 'md:col-span-4', size: SQUARE },
@@ -39,7 +40,7 @@ export default function CentralAmericaRegionCards() {
               <div key={c.slug} className={c.span}>
                 <DestCard index={i} name={c.name} sizeClass={`w-full ${c.size}`}
                   image={`${D}/${c.slug}-filtered.webp`} imageOld={`${D}/${c.slug}.webp`}
-                  href={`/charters/destinations/central-america/${c.slug}`} />
+                  href={`/charters/destinations/central-america/${c.slug}`} position={c.position} />
               </div>
             ))}
           </div>
