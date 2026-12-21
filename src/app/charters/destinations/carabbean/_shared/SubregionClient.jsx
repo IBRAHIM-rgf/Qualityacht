@@ -57,6 +57,8 @@ export default function SubregionClient({
   // Masque le filtre « Caribbean Destination » (Only for You hors Caraibes, 2026-10-15).
   hideCaribbeanDestination = false,
   guideArticle = 'the',
+  // Cadrage de la photo du hero (object-position), optionnel (client 2026-12-21).
+  heroPosition,
 }) {
   // Nombre de yachts selectionnes (selection partagee)
   const selectedCount = useSelectedCount();
@@ -131,14 +133,14 @@ export default function SubregionClient({
           fill
           priority
           className={`object-cover object-center ease-[cubic-bezier(0.4,0,0.2,1)] ${heroLit ? 'opacity-0 blur-md' : 'opacity-100 blur-0'}`}
-          style={{ transitionProperty: 'opacity, filter', transitionDuration: heroLit ? '3000ms' : '2500ms', transitionDelay: heroLit ? '0ms' : '1200ms' }}
+          style={{ objectPosition: heroPosition, transitionProperty: 'opacity, filter', transitionDuration: heroLit ? '3000ms' : '2500ms', transitionDelay: heroLit ? '0ms' : '1200ms' }}
         />
         <Image
           src={heroImageOriginal}
           alt={name}
           fill
           className={`object-cover object-center ease-[cubic-bezier(0.4,0,0.2,1)] ${heroLit ? 'opacity-100 blur-0' : 'opacity-0 blur-md'}`}
-          style={{ transitionProperty: 'opacity, filter', transitionDuration: heroLit ? '2500ms' : '3000ms', transitionDelay: heroLit ? '1200ms' : '0ms' }}
+          style={{ objectPosition: heroPosition, transitionProperty: 'opacity, filter', transitionDuration: heroLit ? '2500ms' : '3000ms', transitionDelay: heroLit ? '1200ms' : '0ms' }}
         />
         <div
           className="absolute inset-0"
