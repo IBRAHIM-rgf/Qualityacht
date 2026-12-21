@@ -26,7 +26,8 @@ export default async function EastAsiaCountryPage({ params }) {
   if (!g) notFound();
   const config = {
     name: g.name,
-    heroImage: g.photo,
+    // Hero : photo floue de la case puis photo reelle en couleur, comme les cases (client 2026-12-21).
+    heroImage: g.photoFiltered || g.photo,
     heroImageOriginal: g.photo,
     topIslands: g.places,
     fleetTitle: 'Yachts in East Asia',
