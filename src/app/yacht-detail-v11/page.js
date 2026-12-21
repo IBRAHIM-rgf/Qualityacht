@@ -4,7 +4,7 @@
 // Similar Yachts = même région que le yacht courant, triés par proximité de prix.
 
 import { getSelectionYachtFullByName } from '@/lib/db';
-import { fetchVisibleYachts } from '@/lib/yachts';
+import { fetchSimilarYachtsPool } from '@/lib/yachts';
 import YachtDetailClient from './YachtDetailClient';
 
 export const dynamic = 'force-dynamic';
@@ -36,6 +36,7 @@ export async function generateMetadata({ searchParams }) {
 
 // Prix normalisé en cents (day prioritaire ; week → /7 pour estimer un day)
 function yachtPriceCents(y) {
+  if (y && 'priceCents' in y) return y.priceCents;
   const p = y?.full?.pricing || y?._rawPricing || y?.pricing;
   if (!p) return null;
   if (p.dayPricingFrom?.price) return p.dayPricingFrom.price;
@@ -59,7 +60,7 @@ export default async function Page({ searchParams }) {
 
     let similar = [];
     if (yacht) {
-      const { yachts: allVisible } = await fetchVisibleYachts({});
+      const allVisible = await fetchSimilarYachtsPool();
       const refRegion = yacht.region || yacht.subRegion || null;
       const refPrice = yachtPriceCents(yacht);
 
