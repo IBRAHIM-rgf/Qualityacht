@@ -29,6 +29,7 @@ export default async function CentralAmericaCountryPage({ params }) {
     // Hero : photo floue de la case puis photo reelle en couleur, comme les cases (client 2026-12-21).
     heroImage: g.photoFiltered || g.photo,
     heroImageOriginal: g.photo,
+    heroPosition: g.heroPosition,
     topIslands: g.places,
     fleetTitle: 'Yachts in Central America',
     hideCaribbeanDestination: true,
