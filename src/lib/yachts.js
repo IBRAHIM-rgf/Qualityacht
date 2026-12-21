@@ -755,6 +755,38 @@ export async function fetchVisibleYachts(_filters = {}) {
   return fetchVisibleYachtsCached();
 }
 
+// Fiches bateaux, « bateaux similaires » (client 2026-12-21) : la liste complete depasse
+// la limite de 2 Mo du cache et etait recalculee a chaque visite (~1 min de chargement).
+// Ici seuls les champs des cartes similaires sont gardes : l'entree tient dans le cache.
+function similarPriceCents(y) {
+  const p = y?.full?.pricing || y?._rawPricing || y?.pricing;
+  if (!p) return null;
+  if (p.dayPricingFrom?.price) return p.dayPricingFrom.price;
+  if (p.weekPricingFrom?.price) return Math.round(p.weekPricingFrom.price / 7);
+  if (p.hourPricingFrom?.price) return p.hourPricingFrom.price * 8;
+  return null;
+}
+export const fetchSimilarYachtsPool = unstable_cache(
+  async () => {
+    const { yachts = [] } = (await fetchVisibleYachtsUncached({})) || {};
+    return yachts.map((y) => ({
+      id: y.id,
+      name: y.name,
+      images: (y.images || []).filter(Boolean).slice(0, 1),
+      length: y.length,
+      guests: y.guests,
+      type: y.type,
+      pricePerHour: y.pricePerHour,
+      price: y.price,
+      region: y.region,
+      subRegion: y.subRegion,
+      priceCents: similarPriceCents(y),
+    }));
+  },
+  ['fetchSimilarYachtsPool'],
+  { revalidate: YACHTS_CACHE_SECONDS, tags: [YACHTS_CACHE_TAG] }
+);
+
 export const fetchVisibleYachtsForDestination = unstable_cache(
   async (destination) => slimForCache(await fetchVisibleYachtsForDestinationUncached(destination)),
   ['fetchVisibleYachtsForDestination'],
