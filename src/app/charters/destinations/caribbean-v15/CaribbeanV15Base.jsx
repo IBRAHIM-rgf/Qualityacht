@@ -230,7 +230,8 @@ function useScrollOscillate({ index = 0, sequentialStepMs = 200, randomMaxMs = 1
 // oscillation perpétuelle filtrée ↔ originale toutes les 6s (transitions 3s).
 // sizeClass : hauteur / format de la case (defaut inchange) ; ex. carres / rectangles
 // des grilles 12 colonnes (client 2026-12-06).
-export function DestCard({ name, image, imageOld, href, index = 0, sizeClass = 'h-[220px] md:h-[280px]' }) {
+// position (optionnel, client 2026-12-21) : cadrage de la photo dans la case (object-position).
+export function DestCard({ name, image, imageOld, href, index = 0, sizeClass = 'h-[220px] md:h-[280px]', position }) {
   const [ref, lit, setLit] = useScrollOscillate({ index, sequentialStepMs: 400, randomMaxMs: 2000, intervalMs: 8000 });
   function handleClick(e) {
     e.preventDefault(); setLit(true);
@@ -248,12 +249,12 @@ export function DestCard({ name, image, imageOld, href, index = 0, sizeClass = '
       {/* Nouvelle image (filtrée) */}
       <Image src={image} alt={name} fill
         className={`object-cover ease-[cubic-bezier(0.4,0,0.2,1)] ${lit ? 'opacity-0 blur-md' : 'opacity-100 blur-0'}`}
-        style={{ transitionProperty: 'opacity, filter', transitionDuration: lit ? '3000ms' : '2500ms', transitionDelay: lit ? '0ms' : '1200ms' }} />
+        style={{ objectPosition: position, transitionProperty: 'opacity, filter', transitionDuration: lit ? '3000ms' : '2500ms', transitionDelay: lit ? '0ms' : '1200ms' }} />
       {/* Ancienne image colorée (originale) */}
       {imageOld && (
         <Image src={imageOld} alt={name} fill
           className={`object-cover ease-[cubic-bezier(0.4,0,0.2,1)] ${lit ? 'opacity-100 blur-0' : 'opacity-0 blur-md'}`}
-          style={{ transitionProperty: 'opacity, filter', transitionDuration: lit ? '2500ms' : '3000ms', transitionDelay: lit ? '1200ms' : '0ms' }} />
+          style={{ objectPosition: position, transitionProperty: 'opacity, filter', transitionDuration: lit ? '2500ms' : '3000ms', transitionDelay: lit ? '1200ms' : '0ms' }} />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
       <div className={`absolute bottom-0 left-0 right-0 h-px bg-[#c2622a] transition-opacity duration-[3000ms] ${lit ? 'opacity-100' : 'opacity-0'}`} />
