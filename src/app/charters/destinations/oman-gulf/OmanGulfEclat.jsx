@@ -64,9 +64,10 @@ const T4 = (
 const P = (m) => <VibeCard src={m.src} alt={m.desc} aspect={m.aspect} />;
 const Vd = (m) => <VibeCard videoSrc={m.src} poster={m.poster} aspect={m.aspect} />;
 
-// Video 2 seule dans son cadre, la phrase SeaMaze Flex dans un cadre a part, a cote (client 2026-12-21).
+// Video 2 seule dans son cadre, la phrase SeaMaze Flex dans un cadre a part, a cote (client 2026-12-21),
+// video et texte en deux carres de meme taille, cote a cote.
 const SeaMazeFrame = (
-  <div className="rounded-2xl border border-[#C0C0C0]/20 bg-[#2e2f32]/95 backdrop-blur-sm shadow-[0_20px_45px_-15px_rgba(0,0,0,0.7)] p-5">
+  <div className="aspect-square flex items-center rounded-2xl border border-[#C0C0C0]/20 bg-[#2e2f32]/95 backdrop-blur-sm shadow-[0_20px_45px_-15px_rgba(0,0,0,0.7)] p-4">
     <p className="trajan-regular text-[13px] leading-relaxed tracking-[0.06em] text-[#acb0cd]">
       SeaMaze Flex Official Rental Partner — Your Yacht, Your Aqua-Karting Playground.
     </p>
@@ -80,8 +81,8 @@ const scatterCards = [
   { key: 'v1', pos: { left: '69.1%', top: '1.5%', width: '262px' }, depth: 52, fd: '8.5s', d: 300, node: Vd(vid1) },
   { key: 'p2', pos: { left: '7.3%', top: '25.9%', width: '190px' }, depth: -44, fd: '6.8s', d: 450, node: P(photoPalace) },
   { key: 't2', pos: { left: '73.2%', top: '25.6%', width: '236px' }, depth: 34, fd: '7.5s', d: 600, node: T2 },
-  { key: 'v2', pos: { left: '7.3%', top: '49%', width: '150px' }, depth: -50, fd: '8s', d: 750, node: Vd(vid2) },
-  { key: 's2', pos: { left: '20.5%', top: '57%', width: '190px' }, depth: 24, fd: '7.2s', d: 800, node: SeaMazeFrame },
+  { key: 'v2', pos: { left: '7.3%', top: '56%', width: '190px' }, depth: -50, fd: '8s', d: 750, node: Vd({ ...vid2, aspect: 'aspect-square' }) },
+  { key: 's2', pos: { left: '22.7%', top: '56%', width: '190px' }, depth: -50, fd: '8s', d: 800, node: SeaMazeFrame },
   { key: 'p3', pos: { left: '73%', top: '59.3%', width: '210px' }, depth: 46, fd: '6.2s', d: 900, node: P(photoBride) },
   { key: 't3', pos: { left: '26.9%', top: '77.8%', width: '236px' }, depth: 28, fd: '5.8s', d: 1050, node: T3 },
   { key: 'p4', pos: { left: '49.5%', top: '78%', width: '230px' }, depth: -36, fd: '6.4s', d: 1200, node: P(photoSeaMaze) },
