@@ -4,6 +4,7 @@
 // 2026-12-08) : les bateaux sont dans les pages des cases.
 import { seo } from '@/lib/seoMeta';
 import OceaniaRegionCards from './OceaniaRegionCards';
+import OceaniaRegions from './OceaniaRegions';
 import DestinationCta from '../_shared/DestinationCta';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
@@ -14,6 +15,8 @@ export default function Page() {
   return (
     <>
       <OceaniaRegionCards />
+      {/* Destinations by Region (client 2026-12-22). */}
+      <OceaniaRegions />
       {/* Image du bas + CTA (client 2026-12-20). */}
       <DestinationCta photo="/media/client/2026-12-20/oceania-cta/tahiti-flower-crown.jpg" region="Oceania" />
     </>
