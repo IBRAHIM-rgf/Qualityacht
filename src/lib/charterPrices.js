@@ -141,7 +141,8 @@ function normalizeRate(r, typeKey) {
   return {
     period: RATE_PERIODS.includes(r.period) ? r.period : '',
     title1,
-    title2: RATE_TITLES_2.includes(r.title2) ? r.title2 : '',
+    // Title 2 : une ou plusieurs regions, separees par « / » (choix multiple, client 2026-12-22).
+    title2: RATE_TITLES_2.filter((t) => String(r.title2 || '').split(' / ').includes(t)).join(' / '),
     ...(legacyTitle && !title1 ? { legacyTitle } : {}),
     subtitle: cleanSubtitle(r.subtitle),
     price,
