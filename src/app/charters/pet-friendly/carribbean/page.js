@@ -22,7 +22,6 @@ import { MapPin, X } from 'lucide-react';
 import { ISLANDS } from '../../../test-region-map/map-data';
 import { WORLD_MAP_OPTIONS, fitWholeWorld, darkMapCss } from '@/lib/darkWorldMap';
 import PetCompanions from '../_companions/PetCompanions';
-import PetEntryMap from '../_companions/PetEntryMap';
 import { packRegionRows } from '@/app/charters/destinations/_shared/packRegionRows';
 
 // Coordonnées d'une île par son nom (depuis map-data.js).
@@ -840,9 +839,6 @@ export default function PetFriendlyCaribbeanPage() {
             </div>
           </div>
         </CloudSection>
-
-        {/* ══ PLANISPHERE des regles d'entree (client 2026-12-09), avant « Bring Them Along » ══ */}
-        <PetEntryMap />
 
         {/* ══ BANDEAU st-barth + CTA — filtré au début, original à la fin ══ */}
         <StBarthBandeau>
