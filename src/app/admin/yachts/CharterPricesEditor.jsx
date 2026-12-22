@@ -32,14 +32,23 @@ export function pricesToForm(raw, legacyDayRaw = null) {
   return out;
 }
 
-function Chips({ options, value, onChange, allowNone, colorFor }) {
+// multiple : plusieurs choix possibles, enregistres separes par « / » dans l'ordre de la liste
+// (Title 2 — Region, client 2026-12-22).
+function Chips({ options, value, onChange, allowNone, colorFor, multiple }) {
+  const picked = multiple ? String(value || '').split(' / ').filter(Boolean) : [];
+  const isOn = (o) => (multiple ? picked.includes(o) : value === o);
+  const toggle = (o) => {
+    if (!multiple) return onChange(value === o && allowNone ? '' : o);
+    const next = isOn(o) ? picked.filter((x) => x !== o) : [...picked, o];
+    onChange(options.filter((x) => next.includes(x)).join(' / '));
+  };
   return (
     <div className="pr-chips">
       {options.map((o) => (
         // colorFor : texte a la couleur de la region (meme source que l'admin et la liste).
-        <span key={o} className={`cal-chip ${value === o ? 'on' : ''}`} aria-pressed={value === o}
+        <span key={o} className={`cal-chip ${isOn(o) ? 'on' : ''}`} aria-pressed={isOn(o)}
           style={colorFor?.(o) ? { color: colorFor(o) } : undefined}
-          onClick={() => onChange(value === o && allowNone ? '' : o)}>{o}</span>
+          onClick={() => toggle(o)}>{o}</span>
       ))}
     </div>
   );
@@ -66,7 +75,7 @@ function RateCard({ r, index, typeKey, onChange, onRemove, flash }) {
       </div>
       <div className="mf">
         <label>Title — 2 (Region)</label>
-        <Chips options={RATE_TITLES_2} value={r.title2} onChange={(title2) => set({ title2 })} allowNone
+        <Chips options={RATE_TITLES_2} value={r.title2} onChange={(title2) => set({ title2 })} allowNone multiple
           colorFor={(o) => regionByEn(o)?.color} />
       </div>
       <div className="mf">
