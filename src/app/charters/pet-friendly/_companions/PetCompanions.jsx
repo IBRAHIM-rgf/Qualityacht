@@ -4,9 +4,8 @@
 // Composant commun a toutes les pages Pet-Friendly de destination (Caribbean, Bahamas,
 // et les suivantes) : memes donnees, memes photos partout.
 //   1. Dogs : 14 cartes
-//   2. Rangee des 3 photos du site (paddle, chiot, nage) — separe chiens et chats
+//   2. Planisphere des regles d'entree (PetEntryMap) — separe chiens et chats (client 2026-12-22)
 //   3. Cats : 11 cartes
-//   4. Planisphere des regles d'entree (PetEntryMap) — ou ailleurs dans la page (showMap=false)
 // Filtres de poids communs aux deux sections. Carte : clic = retourner ; « Select »
 // dans la carte (recto et verso) sans la retourner ; barre du bas = e-mail / WhatsApp.
 // Mode administration : visible seulement avec une session admin valide (connexion
@@ -21,12 +20,6 @@ import { BREEDS, SIZE_FILTERS, sizeOf, CONTACT_EMAIL, CONTACT_WHATSAPP } from '.
 import PetEntryMap from './PetEntryMap';
 
 const FOCUS = 'focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c2622a]';
-
-const PHOTOS = [
-  { src: '/media/client/pet-friendly/paddle.webp', alt: 'Two dogs sitting on a paddleboard in clear water' },
-  { src: '/media/client/pet-friendly/chiot-coucher.webp', alt: 'Puppy asleep on a yacht deck at sunset' },
-  { src: '/media/client/pet-friendly/nage.webp', alt: 'Dog swimming in clear green water' },
-];
 
 const FIELDS = [['weight', 'Weight'], ['coat', 'Coat'], ['height', 'Height']];
 
@@ -175,6 +168,8 @@ function CardGrid({ list, ...rest }) {
 }
 
 // ── Composant principal ─────────────────────────────────────────────────────────
+// showMap : conserve pour compatibilite (la carte est toujours entre chiens et chats).
+// eslint-disable-next-line no-unused-vars
 export default function PetCompanions({ showMap = true }) {
   const [cards, setCards] = useState({});
   const [admin, setAdmin] = useState(false);
@@ -299,16 +294,9 @@ export default function PetCompanions({ showMap = true }) {
         </div>
       </CloudSection>
 
-      {/* ══ 3 PHOTOS DU SITE — separent les chiens et les chats ══ */}
-      <div className="bg-[#26272a] px-5 md:px-20 py-14 md:py-20">
-        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
-          {PHOTOS.map((photo) => (
-            <div key={photo.src} className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#C0C0C0]/20 bg-[#2e2f32]">
-              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, 300px" className="object-cover" />
-            </div>
-          ))}
-        </div>
-      </div>
+      {/* ══ PLANISPHERE des regles d'entree, entre les chiens et les chats (client 2026-12-22 :
+          remplace la rangee des 3 photos paddle / chiot / nage) ══ */}
+      <PetEntryMap />
 
       {/* ══ CATS ══ */}
       <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16" bg="/images/nuagesAncien.png">
@@ -317,9 +305,6 @@ export default function PetCompanions({ showMap = true }) {
           <CardGrid list={cats} {...common} />
         </div>
       </CloudSection>
-
-      {/* ══ PLANISPHERE ══ (showMap=false : la page le place elle-meme, ex. Caribbean) */}
-      {showMap && <PetEntryMap />}
 
       {/* ══ Barre de selection ══ */}
       {names.length > 0 && (
