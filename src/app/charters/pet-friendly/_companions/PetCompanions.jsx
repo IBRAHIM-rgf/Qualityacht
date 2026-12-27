@@ -107,7 +107,10 @@ function PetCard({ breed, data, selected, onToggle, admin, preview, onPhotos, on
     >
       <div className={`pc-in relative w-full h-full ${flipped ? 'pc-flip' : ''}`}>
         {/* Recto */}
-        <div className={`pc-face absolute inset-0 rounded-xl overflow-hidden flex flex-col items-center justify-center px-[18px] pt-[18px] pb-[54px] border border-[#55565b] bg-[#3a3b3f] shadow-[0_8px_22px_rgba(0,0,0,0.35)] ${flipped ? 'pointer-events-none' : ''}`}>
+        {/* Safari : la face cachee est masquee a mi-rotation (visibility), sinon ses boutons
+            (Select, Réelle, Flou) se voyaient a l'envers sur l'autre face (client 2026-12-27). */}
+        <div className={`pc-face absolute inset-0 rounded-xl overflow-hidden flex flex-col items-center justify-center px-[18px] pt-[18px] pb-[54px] border border-[#55565b] bg-[#3a3b3f] shadow-[0_8px_22px_rgba(0,0,0,0.35)] ${flipped ? 'pointer-events-none' : ''}`}
+          style={{ visibility: flipped ? 'hidden' : 'visible', transition: 'visibility 0s linear .27s' }}>
           {hasPhoto && (
             <div aria-hidden className="absolute inset-0 opacity-75">
               {blur && <img src={blur} alt="" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: 'center 25%', filter: 'blur(6px)', transform: 'scale(1.08)' }} />}
@@ -140,7 +143,8 @@ function PetCard({ breed, data, selected, onToggle, admin, preview, onPhotos, on
           )}
         </div>
         {/* Verso */}
-        <div className={`pc-face pc-back absolute inset-0 rounded-xl overflow-hidden flex flex-col items-center justify-center gap-2 px-5 pt-[14px] pb-[54px] border border-[#55565b] bg-[#071e33] shadow-[0_8px_22px_rgba(0,0,0,0.35)] ${flipped ? '' : 'pointer-events-none'}`}>
+        <div className={`pc-face pc-back absolute inset-0 rounded-xl overflow-hidden flex flex-col items-center justify-center gap-2 px-5 pt-[14px] pb-[54px] border border-[#55565b] bg-[#071e33] shadow-[0_8px_22px_rgba(0,0,0,0.35)] ${flipped ? '' : 'pointer-events-none'}`}
+          style={{ visibility: flipped ? 'visible' : 'hidden', transition: 'visibility 0s linear .27s' }}>
           <span className="w-full trajan-regular text-[15px] tracking-[0.06em] text-[#C0C0C0] border-b border-[#C0C0C0]/30 pb-2">{breed.name}</span>
           {FIELDS.map(([k, label]) => (
             <div key={k}>
