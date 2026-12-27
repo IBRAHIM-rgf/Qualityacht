@@ -34,3 +34,34 @@ export const WEST_MED_REGIONS = [
   { key: 'tunisia', name: "Tunisia",
     zones: [["Tunis", 36.81, 10.18, 'tunisia-tunis'], ["Hammamet", 36.4, 10.62, 'tunisia-hammamet'], ["Sousse", 35.83, 10.64, 'tunisia-sousse'], ["Monastir", 35.78, 10.83, 'tunisia-monastir'], ["Djerba", 33.81, 10.86, 'tunisia-djerba']] },
 ];
+
+// Cases (client 2026-12-27) : photo floue puis reelle ; chaque case ouvre
+// /charters/destinations/western-mediterranean/<slug> avec les bateaux de sa region et de ses sous-regions.
+const D = '/media/client/2026-12-27/west-med-cards';
+const card = (slug, name) => {
+  const r = WEST_MED_REGIONS.find((x) => x.key === slug);
+  return {
+    slug, name, photo: `${D}/${slug}.webp`, photoFiltered: `${D}/${slug}-filtered.webp`,
+    keys: [r.key, ...r.zones.map((z) => z[3])], places: r.zones.map((z) => [z[0]]),
+  };
+};
+export const WEST_MED_GROUPS = [
+  card('corsica', 'Corsica'),
+  card('french-riviera-monaco', 'French Riviera & Monaco'),
+  card('balearic-islands', 'Balearic Islands'),
+  card('tunisia', 'Tunisia'),
+  card('tuscany', 'Tuscany'),
+  // 2e grille, juste en dessous (client 2026-12-27).
+  card('amalfi-coast', 'Amalfi Coast'),
+  card('spain-mainland', 'Spain — Mainland'),
+  card('morocco', 'Morocco'),
+  card('italian-riviera-liguria', 'Italian Riviera — Liguria'),
+  card('sardinia', 'Sardinia'),
+  // 3e grille, juste en dessous (client 2026-12-27).
+  card('south-of-france', 'South of France'),
+  card('lazio', 'Lazio'),
+  card('sicily-islands', 'Sicily & Islands'),
+  card('campania', 'Campania'),
+  // Gibraltar : photo floue pas encore envoyee -> photo reelle en attendant.
+  { ...card('gibraltar', 'Gibraltar'), photoFiltered: `${D}/gibraltar.webp` },
+];
