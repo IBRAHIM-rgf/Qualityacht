@@ -168,9 +168,10 @@ function CardGrid({ list, ...rest }) {
 }
 
 // ── Composant principal ─────────────────────────────────────────────────────────
-// showMap : conserve pour compatibilite (la carte est toujours entre chiens et chats).
+// showMap : conserve pour compatibilite. mapBetween=false : pas de planisphere entre chiens et
+// chats (la page le place elle-meme, ex. Bahamas sous « How to Book », client 2026-12-27).
 // eslint-disable-next-line no-unused-vars
-export default function PetCompanions({ showMap = true }) {
+export default function PetCompanions({ showMap = true, mapBetween = true }) {
   const [cards, setCards] = useState({});
   const [admin, setAdmin] = useState(false);
   const [dirty, setDirty] = useState(() => new Set());
@@ -296,7 +297,7 @@ export default function PetCompanions({ showMap = true }) {
 
       {/* ══ PLANISPHERE des regles d'entree, entre les chiens et les chats (client 2026-12-22 :
           remplace la rangee des 3 photos paddle / chiot / nage) ══ */}
-      <PetEntryMap />
+      {mapBetween && <PetEntryMap />}
 
       {/* ══ CATS ══ */}
       <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16" bg="/images/nuagesAncien.png">
