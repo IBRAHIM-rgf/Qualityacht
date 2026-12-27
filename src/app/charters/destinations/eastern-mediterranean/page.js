@@ -7,6 +7,7 @@ import { seo } from '@/lib/seoMeta';
 import Link from 'next/link';
 import VideoHero from '@/components/vibe/VideoHero';
 import EasternMedRegionCards from './EasternMedRegionCards';
+import EastMedRegions from './EastMedRegions';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/eastern-mediterranean');
@@ -45,6 +46,8 @@ export default function Page() {
         </VideoHero>
       </div>
       <EasternMedRegionCards />
+      {/* Destinations by Region (client 2026-12-27). */}
+      <EastMedRegions />
     </>
   );
 }
