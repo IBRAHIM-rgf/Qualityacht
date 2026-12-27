@@ -42,6 +42,8 @@ export default function PetFriendlyIntro({
   // sans leurs photos (texte seul). Defaut false = inchange pour les autres pages.
   heroRounded = false,
   hideSectionPhotos = false,
+  // Etapes « How to Book » sur 2 colonnes (client 2026-12-27, page Bahamas).
+  stepsTwoColumns = false,
 }) {
   const heroRound = heroRounded ? 'rounded-2xl overflow-hidden' : '';
   return (
@@ -142,11 +144,11 @@ export default function PetFriendlyIntro({
             <Image src={`${P}/dachshund-boat.webp`} alt="Dachshund standing at the bow of a boat" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-contain bg-[#2e2f32]" />
           </div>
           )}
-          <div className={hideSectionPhotos ? 'md:col-span-2 max-w-3xl mx-auto w-full' : 'md:order-1'}>
+          <div className={hideSectionPhotos ? `md:col-span-2 ${stepsTwoColumns ? 'max-w-5xl' : 'max-w-3xl'} mx-auto w-full` : 'md:order-1'}>
             <h2 className="trajan-regular text-2xl md:text-4xl uppercase tracking-[0.1em] text-[#acb0cd] text-center md:text-left mb-8">
               How to Book
             </h2>
-            <ol className="space-y-4 list-none p-0 m-0">
+            <ol className={stepsTwoColumns ? 'grid grid-cols-1 md:grid-cols-2 gap-4 list-none p-0 m-0' : 'space-y-4 list-none p-0 m-0'}>
               {STEPS.map((etape, i) => (
                 <li key={i} className="flex gap-4 rounded-2xl border border-[#C0C0C0]/20 bg-[#2e2f32] p-5">
                   <span className="trajan-regular shrink-0 text-2xl leading-none text-[#c2622a]">{i + 1}</span>
