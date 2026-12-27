@@ -5,6 +5,7 @@
 import { seo } from '@/lib/seoMeta';
 import PetFriendlyIntro from '../PetFriendlyIntro';
 import PetCompanions from '../_companions/PetCompanions';
+import PetEntryMap from '../_companions/PetEntryMap';
 
 export const metadata = {
   ...seo('/charters/pet-friendly/bahamas'),
@@ -25,9 +26,11 @@ export default function PetFriendlyBahamasPage() {
         // (chiens sur la plage, Shiba, teckel) supprimees, les textes restent.
         heroRounded
         hideSectionPhotos
+        stepsTwoColumns
       />
-      {/* Onboard Companions + planisphere (client 2026-12-09), apres How to Book et ses boutons. */}
-      <PetCompanions />
+      {/* Planisphere juste sous « How to Book » (client 2026-12-27), puis Onboard Companions. */}
+      <PetEntryMap />
+      <PetCompanions mapBetween={false} />
     </main>
   );
 }
