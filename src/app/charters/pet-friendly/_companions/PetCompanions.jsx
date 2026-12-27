@@ -332,6 +332,10 @@ export default function PetCompanions({ showMap = true, mapBetween = true }) {
         <div className="max-w-6xl mx-auto">
           <RevealBlock label="Onboard Companions" title="Cats" sub="Tap a card to discover weight, coat and height" useTitleLine />
           <CardGrid list={cats} {...common} />
+          {/* Bouton juste sous les chats (client 2026-12-27). */}
+          <div className="mt-10 flex justify-center">
+            <a href="/request-quote" className={`${CTA_PRIMARY} ${FOCUS}`}>Plan Your Pet-Friendly Charter</a>
+          </div>
         </div>
       </CloudSection>
 
