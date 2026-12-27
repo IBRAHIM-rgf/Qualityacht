@@ -21,6 +21,16 @@ import PetEntryMap from './PetEntryMap';
 
 const FOCUS = 'focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c2622a]';
 
+// 3 photos du site sous les chiens (remises par le client 2026-12-27).
+const PHOTOS = [
+  { src: '/media/client/pet-friendly/paddle.webp', alt: 'Two dogs sitting on a paddleboard in clear water' },
+  { src: '/media/client/pet-friendly/chiot-coucher.webp', alt: 'Puppy asleep on a yacht deck at sunset' },
+  { src: '/media/client/pet-friendly/nage.webp', alt: 'Dog swimming in clear green water' },
+];
+
+// Bouton orange sous les chiens (client 2026-12-27), meme style que les CTA du site.
+const CTA_PRIMARY = 'inline-flex min-h-[48px] max-w-full items-center justify-center text-center px-8 py-3.5 rounded-full border border-[#C0C0C0] bg-[#26272a] text-[13px] font-semibold uppercase tracking-[0.18em] text-[#c2622a] shadow-[0_0_18px_rgba(192,192,192,0.35)] transition-[border-color,box-shadow] duration-300 hover:border-[#c2622a] hover:shadow-[0_0_24px_rgba(194,98,42,0.45)]';
+
 const FIELDS = [['weight', 'Weight'], ['coat', 'Coat'], ['height', 'Height']];
 
 // ── Photos admin : reduction avant envoi + petite image floue ──────────────────
@@ -269,6 +279,9 @@ export default function PetCompanions({ showMap = true, mapBetween = true }) {
         .pc-in { transform-style: preserve-3d; transition: transform .55s; }
         .pc-in.pc-flip { transform: rotateY(180deg); }
         .pc-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+        /* Safari : les elements de la face (bouton Select…) ont leur propre calque ; sans ceci le
+           Select du recto se voyait a l'envers sur le verso (client 2026-12-27). */
+        .pc-face * { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
         .pc-back { transform: rotateY(180deg); }
         .pc-real { transition: opacity .9s; }
         @media (prefers-reduced-motion: reduce) {
@@ -292,8 +305,23 @@ export default function PetCompanions({ showMap = true, mapBetween = true }) {
             ))}
           </div>
           <CardGrid list={dogs} {...common} />
+          {/* Bouton juste sous les chiens (client 2026-12-27). */}
+          <div className="mt-10 flex justify-center">
+            <a href="/request-quote" className={`${CTA_PRIMARY} ${FOCUS}`}>Plan Your Pet-Friendly Charter</a>
+          </div>
         </div>
       </CloudSection>
+
+      {/* ══ 3 PHOTOS DU SITE sous les chiens (remises par le client 2026-12-27) ══ */}
+      <div className="bg-[#26272a] px-5 md:px-20 py-14 md:py-20">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+          {PHOTOS.map((photo) => (
+            <div key={photo.src} className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#C0C0C0]/20 bg-[#2e2f32]">
+              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 768px) 100vw, 300px" className="object-cover" />
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ══ PLANISPHERE des regles d'entree, entre les chiens et les chats (client 2026-12-22 :
           remplace la rangee des 3 photos paddle / chiot / nage) ══ */}
