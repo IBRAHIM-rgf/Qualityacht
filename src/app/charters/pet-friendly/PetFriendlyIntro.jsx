@@ -38,14 +38,19 @@ export default function PetFriendlyIntro({
   afterHeroImage = null,
   // Texte d'introduction propre a une destination (client 2026-12-17) ; defaut = texte d'origine.
   intro = null,
+  // Page Bahamas (client 2026-12-27) : coins arrondis sur la photo du hero, et sections 2 et 3
+  // sans leurs photos (texte seul). Defaut false = inchange pour les autres pages.
+  heroRounded = false,
+  hideSectionPhotos = false,
 }) {
+  const heroRound = heroRounded ? 'rounded-2xl overflow-hidden' : '';
   return (
     <div className="bg-[#26272a] text-[#acb0cd]">
       {/* ══ HERO — image 1 ══ */}
       {/* Mobile : photo entiere (2:3) pleine largeur, titre juste en dessous
           (en overlay il recouvrait la personne au centre de la photo). */}
       <section className="md:hidden relative w-full pt-[70px] bg-[#26272a]">
-        <div className="relative w-full aspect-[2/3]">
+        <div className={`relative w-full aspect-[2/3] ${heroRound}`}>
           <Image
             src={heroImage}
             alt={heroAlt}
@@ -81,7 +86,8 @@ export default function PetFriendlyIntro({
             <p className="text-[#acb0cd] text-lg uppercase tracking-[0.22em] font-light">{subtitle}</p>
           </div>
         </div>
-        <div className="relative h-full aspect-[2/3] shrink-0">
+        {/* Coins arrondis : un peu d'espace autour pour que les 4 coins se voient. */}
+        <div className={`relative aspect-[2/3] shrink-0 ${heroRounded ? 'self-center h-[calc(100%-3rem)] mr-6 rounded-2xl overflow-hidden' : 'h-full'}`}>
           <Image
             src={heroImage}
             alt={heroAlt}
@@ -104,10 +110,12 @@ export default function PetFriendlyIntro({
       {/* ══ SECTION 2 — image 2 a gauche, texte a droite ══ */}
       <section className="px-5 md:px-14 lg:px-20 py-16 md:py-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+          {!hideSectionPhotos && (
           <div className="relative w-full max-w-md mx-auto md:max-w-none aspect-[3/4] rounded-2xl overflow-hidden border border-[#C0C0C0]/20 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
             <Image src={`${P}/shiba-beach.webp`} alt="Shiba Inu lying on a sandy beach" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-contain bg-[#2e2f32]" />
           </div>
-          <div className="text-center md:text-left">
+          )}
+          <div className={hideSectionPhotos ? 'text-center md:col-span-2 max-w-3xl mx-auto' : 'text-center md:text-left'}>
             <h2 className="trajan-regular text-2xl md:text-4xl uppercase tracking-[0.12em] text-[#acb0cd] mb-3 leading-tight">
               Pet-Friendly Luxury Yacht Charter
             </h2>
@@ -129,10 +137,12 @@ export default function PetFriendlyIntro({
       {/* ══ SECTION 3 — texte a gauche, image 3 a droite (image d'abord sur mobile) ══ */}
       <section className="px-5 md:px-14 lg:px-20 pb-16 md:pb-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-center">
+          {!hideSectionPhotos && (
           <div className="md:order-2 relative w-full max-w-md mx-auto md:max-w-none aspect-[3/4] rounded-2xl overflow-hidden border border-[#C0C0C0]/20 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]">
             <Image src={`${P}/dachshund-boat.webp`} alt="Dachshund standing at the bow of a boat" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-contain bg-[#2e2f32]" />
           </div>
-          <div className="md:order-1">
+          )}
+          <div className={hideSectionPhotos ? 'md:col-span-2 max-w-3xl mx-auto w-full' : 'md:order-1'}>
             <h2 className="trajan-regular text-2xl md:text-4xl uppercase tracking-[0.1em] text-[#acb0cd] text-center md:text-left mb-8">
               How to Book
             </h2>
