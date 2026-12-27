@@ -21,8 +21,10 @@ export default function PetFriendlyBahamasPage() {
         // Hero du client (2026-10-05).
         heroImage="/media/client/pet-friendly/2026-10-05/hero-sleeping-cat.webp"
         heroAlt="White and tabby cat sleeping on a cushion"
-        // Ancienne photo du hero, remise juste sous le hero (client 2026-10-05).
-        afterHeroImage={{ src: '/media/client/pet-friendly/2026-10-01/hero-beach-dogs.webp', alt: 'Young man standing in the sea at dusk with two white dogs' }}
+        // Client 2026-12-27 : coins arrondis sur la photo du chat ; les 3 photos suivantes
+        // (chiens sur la plage, Shiba, teckel) supprimees, les textes restent.
+        heroRounded
+        hideSectionPhotos
       />
       {/* Onboard Companions + planisphere (client 2026-12-09), apres How to Book et ses boutons. */}
       <PetCompanions />
