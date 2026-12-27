@@ -13,6 +13,7 @@ import { SOUTH_EAST_ASIA_GROUPS } from './charters/destinations/south-east-asia/
 import { INDONESIA_GROUPS } from './charters/destinations/indonesia/indonesiaGroups';
 import { PET_DESTINATIONS } from './charters/pet-friendly/petDestinations';
 import { OCEANIA_GROUPS } from './charters/destinations/oceania/oceaniaGroups';
+import { PACIFIC_GROUPS } from './charters/destinations/pacific-ocean/pacificGroups';
 import { EASTERN_MED_GROUPS } from './charters/destinations/eastern-mediterranean/easternMedGroups';
 import { WEST_MED_GROUPS } from './charters/destinations/western-mediterranean/westMedGroups';
 import { NORTHERN_EUROPE_GROUPS } from './charters/destinations/arctic-northern-europe/northernEuropeGroups';
@@ -180,6 +181,7 @@ export default async function sitemap() {
     ...INDONESIA_GROUPS.map((g) => `/charters/destinations/indonesia/${g.slug}`),
     ...PET_DESTINATIONS.map((d) => `/charters/pet-friendly/${d.slug}`),
     ...OCEANIA_GROUPS.map((g) => `/charters/destinations/oceania/${g.slug}`),
+    ...PACIFIC_GROUPS.map((g) => `/charters/destinations/pacific-ocean/${g.slug}`),
     ...EASTERN_MED_GROUPS.map((g) => `/charters/destinations/eastern-mediterranean/${g.slug}`),
     ...WEST_MED_GROUPS.map((g) => `/charters/destinations/western-mediterranean/${g.slug}`),
     ...NORTHERN_EUROPE_GROUPS.map((g) => `/charters/destinations/arctic-northern-europe/${g.slug}`),
