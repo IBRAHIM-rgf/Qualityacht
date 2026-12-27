@@ -8,6 +8,7 @@ import Link from 'next/link';
 import VideoHero from '@/components/vibe/VideoHero';
 import EasternMedRegionCards from './EasternMedRegionCards';
 import EastMedRegions from './EastMedRegions';
+import DestinationCta from '../_shared/DestinationCta';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/eastern-mediterranean');
@@ -48,6 +49,8 @@ export default function Page() {
       <EasternMedRegionCards />
       {/* Destinations by Region (client 2026-12-27). */}
       <EastMedRegions />
+      {/* Photo du bas (client 2026-12-27). */}
+      <DestinationCta photo="/media/client/2026-12-27/east-med-cta/mosque.webp" region="Eastern Mediterranean" />
     </>
   );
 }
