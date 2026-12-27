@@ -7,6 +7,7 @@ import { seo } from '@/lib/seoMeta';
 import Link from 'next/link';
 import VideoHero from '@/components/vibe/VideoHero';
 import EastAsiaRegionCards from './EastAsiaRegionCards';
+import EastAsiaRegions from './EastAsiaRegions';
 import DestinationCta from '../_shared/DestinationCta';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
@@ -46,6 +47,8 @@ export default function Page() {
         </VideoHero>
       </div>
       <EastAsiaRegionCards />
+      {/* Destinations by Region (client 2026-12-27, PDF). */}
+      <EastAsiaRegions />
       {/* Image du bas + CTA (client 2026-12-13 ; nouvelles photos 2026-12-17 et 2026-12-20). */}
       <DestinationCta photo="/media/client/2026-12-20/east-asia-cta/shanghai-pavilion-night.jpg" region="East Asia" />
     </>
