@@ -7,7 +7,8 @@ const ph = (slug) => ({ photo: `${D}/${slug}.webp`, photoFiltered: `${D}/${slug}
 
 // Oceanie — regions et sous-regions (liste du client « oceania_dest.docx », 2026-12-22). Une case
 // admin par region et par sous-region (region « Océanie »). `places` : [nom, lat, lng] — positions
-// approximatives (section « Destinations by Region »). Les 5 regions d'Australie vont dans la case Australia.
+// approximatives (section « Destinations by Region »).
+// Hawaii retire d'Oceania et place dans Pacific Ocean (client 2026-12-27). Les 5 regions d'Australie vont dans la case Australia.
 export const OCEANIA_REGIONS = [
   { card: "melanesia", name: "Melanesia", key: "oc-melanesia",
     zones: [["Mamanucas Islands, Fiji", -17.67, 177.08, "oc-melanesia-mamanucas-islands-fiji"], ["Isle of Pines, New Caledonia", -22.6, 167.48, "oc-melanesia-isle-of-pines-new-caledonia"], ["Naviti Island, Fiji", -17.12, 177.25, "oc-melanesia-naviti-island-fiji"], ["Nouméa, New Caledonia", -22.27, 166.45, "oc-melanesia-noumea-new-caledonia"]] },
@@ -27,8 +28,6 @@ export const OCEANIA_REGIONS = [
     zones: [["Adelaide", -34.93, 138.6, "oc-australia-south-australia-adelaide"], ["Kangaroo Island", -35.8, 137.21, "oc-australia-south-australia-kangaroo-island"], ["Eyre Peninsula", -33.5, 135.8, "oc-australia-south-australia-eyre-peninsula"]] },
   { card: "australia", name: "West Australia", key: "oc-australia-west-australia",
     zones: [["Perth", -31.95, 115.86, "oc-australia-west-australia-perth"], ["Exmouth", -21.93, 114.13, "oc-australia-west-australia-exmouth"], ["Margaret River", -33.95, 115.08, "oc-australia-west-australia-margaret-river"]] },
-  { card: "hawaii", name: "Hawaii", key: "oc-hawaii",
-    zones: [["Oahu", 21.47, -157.98, "oc-hawaii-oahu"], ["Maui", 20.8, -156.33, "oc-hawaii-maui"], ["Kauai", 22.06, -159.5, "oc-hawaii-kauai"], ["Big Island", 19.6, -155.52, "oc-hawaii-big-island"], ["Lanai", 20.83, -156.92, "oc-hawaii-lanai"], ["Molokai", 21.13, -157.02, "oc-hawaii-molokai"]] },
 ];
 
 // Nom court d'une region d'Australie pour le hero de la case Australia (« Queensland »).
@@ -49,5 +48,4 @@ export const OCEANIA_GROUPS = [
   card('australia', 'Australia'),
   card('polynesia', 'Polynesia'),
   card('micronesia', 'Micronesia'),
-  card('hawaii', 'Hawaii'),
 ];

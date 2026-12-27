@@ -41,7 +41,7 @@ function RegionGroup({ region, onSelect }) {
 }
 
 // Regions longues : 2 colonnes.
-const WIDE = ['Melanesia', 'Hawaii'];
+const WIDE = ['Melanesia', 'New Zealand', 'Queensland, Australia'];
 
 export default function OceaniaRegions() {
   const [active, setActive] = useState(null);
