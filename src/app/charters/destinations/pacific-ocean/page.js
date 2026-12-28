@@ -49,7 +49,7 @@ export default function Page() {
       {/* Destinations by Region (client 2026-12-27). */}
       <PacificRegions />
       {/* Photo du bas (client 2026-12-27). */}
-      <DestinationCta photo="/media/client/2026-12-27/pacific-cta/surf.jpg" region="Pacific Ocean" />
+      <DestinationCta photo="/media/client/2026-12-27/pacific-cta/surf.jpg" region="Pacific Ocean" textColor="#26272a" />
     </>
   );
 }
