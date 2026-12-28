@@ -1,9 +1,18 @@
 'use client';
 
-// Case « Pacific Ocean » (client 2026-12-27) : Hawaii seule, pleine largeur (grille pleine).
+// Cases « Pacific Ocean » (client 2026-12-27, variante A) : grille 12 colonnes, sans case vide.
+//   Ligne 1 : Hawaii | Galapagos (6/12, rectangles)
+//   Ligne 2 : Colombia (8/12, rectangle) | Easter Island (4/12, carre)
 // Photo floue au repos puis reelle (systeme des autres grilles). La case ouvre la page de ses bateaux.
 import { CloudSection, RevealBlock, DestCard } from '../caribbean-v15/CaribbeanV15Base';
 import { PACIFIC_GROUPS } from './pacificGroups';
+
+const LAYOUT = {
+  hawaii: { span: 'md:col-span-6', size: 'aspect-[2/1]' },
+  'galapagos-ecuador': { span: 'md:col-span-6', size: 'aspect-[2/1]' },
+  'colombia-pacific': { span: 'md:col-span-8', size: 'aspect-[2/1]' },
+  'chile-easter-island': { span: 'md:col-span-4', size: 'aspect-[2/1] md:aspect-square' },
+};
 
 export default function PacificRegionCards() {
   return (
@@ -17,8 +26,8 @@ export default function PacificRegionCards() {
           <RevealBlock label="Explore" title="Pacific Ocean" />
           <div className="grid grid-cols-1 md:grid-cols-12 gap-1 bg-[#1a1d21]">
             {PACIFIC_GROUPS.map((g, i) => (
-              <div key={g.slug} className="md:col-span-12">
-                <DestCard index={i} name={g.name} sizeClass="w-full aspect-[2/1] md:aspect-[3/1]"
+              <div key={g.slug} className={LAYOUT[g.slug].span}>
+                <DestCard index={i} name={g.name} sizeClass={`w-full ${LAYOUT[g.slug].size}`}
                   image={g.photoFiltered} imageOld={g.photo}
                   href={`/charters/destinations/pacific-ocean/${g.slug}`} />
               </div>

@@ -1,7 +1,7 @@
 'use client';
 
 // ══ Pacific Ocean — « Destinations by Region » (client 2026-12-27) ══
-// Meme rendu que Indonesia : Hawaii et ses iles (retire d'Oceania) et leurs sous-regions.
+// Meme rendu que Indonesia : les 5 regions du document du client et leurs sous-regions.
 // Un clic ouvre la fiche destination (carte). Regions longues etalees sur 2 colonnes, grille pleine.
 import { useState } from 'react';
 import Image from 'next/image';
@@ -41,7 +41,7 @@ function RegionGroup({ region, onSelect }) {
 }
 
 // Regions longues : 2 colonnes.
-const WIDE = [];
+const WIDE = ['Hawaii'];
 
 export default function PacificRegions() {
   const [active, setActive] = useState(null);
@@ -54,7 +54,7 @@ export default function PacificRegions() {
       <CloudSection className="bg-[#26272a] py-12 md:py-20 px-4 md:px-16">
         <div className="max-w-7xl mx-auto">
           <RevealBlock label="Pacific Ocean" title="Destinations by Region" />
-          <div className="grid grid-cols-1 md:grid-cols-1 max-w-3xl mx-auto gap-x-12 gap-y-6 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
             {packRegionRows(PACIFIC_REGIONS, (r) => WIDE.includes(r.name)).map((r) => (
               <div key={r.name} className={WIDE.includes(r.name) ? 'md:col-span-2' : ''}>
                 <RegionGroup region={r} onSelect={setActive} />

@@ -1,5 +1,5 @@
 // /charters/destinations/pacific-ocean — Pacific Ocean (client 2026-12-27) : case remise,
-// Hawaii retire d'Oceania et place ici. Meme modele que Oceania : hero, case(s) qui ouvrent
+// Hawaii retire d'Oceania et place ici ; regions du document du client. Meme modele que Oceania : hero, case(s) qui ouvrent
 // la page de leurs bateaux, puis « Destinations by Region ». Pas de liste de bateaux en bas de
 // page (regle du client pour les pages destination, 2026-12-08).
 import { seo } from '@/lib/seoMeta';
@@ -7,20 +7,22 @@ import Link from 'next/link';
 import VideoHero from '@/components/vibe/VideoHero';
 import PacificRegionCards from './PacificRegionCards';
 import PacificRegions from './PacificRegions';
+import DestinationCta from '../_shared/DestinationCta';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/pacific-ocean');
 export const dynamic = 'force-dynamic';
 
-// Hero : photo Hawaii (pas encore de video pour Pacific Ocean).
-const HERO_PHOTO = '/media/client/2026-12-20/oceania-cards/hawaii.webp';
+// Hero video (client 2026-12-27), meme modele que Oceania.
+const HERO = '/media/client/2026-12-27/pacific-hero';
 
 export default function Page() {
   return (
     <>
       <div className="bg-[#26272a] text-[#acb0cd] overflow-x-clip">
         <VideoHero
-          posterLandscape={HERO_PHOTO}
+          videoLandscape={`${HERO}/hero.mp4`}
+          posterLandscape={`${HERO}/poster.jpg`}
           kicker="Qualityacht · Pacific Ocean"
           title="Pacific Ocean"
           subtitle="The Ultimate Luxury Yachting Destination"
@@ -46,6 +48,8 @@ export default function Page() {
       <PacificRegionCards />
       {/* Destinations by Region (client 2026-12-27). */}
       <PacificRegions />
+      {/* Photo du bas (client 2026-12-27). */}
+      <DestinationCta photo="/media/client/2026-12-27/pacific-cta/surf.jpg" region="Pacific Ocean" />
     </>
   );
 }
