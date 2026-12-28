@@ -1,8 +1,9 @@
 'use client';
 
-// Cases « Pacific Ocean » (client 2026-12-27, variante A) : grille 12 colonnes, sans case vide.
+// Cases « Pacific Ocean » (client 2026-12-28) : grille 12 colonnes, espace 4 px, sans case vide.
 //   Ligne 1 : Hawaii | Galapagos (6/12, rectangles)
-//   Ligne 2 : Colombia (8/12, rectangle) | Easter Island (4/12, carre)
+//   Ligne 2 : Easter Island (4/12, carre) | Colombia (8/12, rectangle)
+// Telephone : 1 colonne.
 // Photo floue au repos puis reelle (systeme des autres grilles). La case ouvre la page de ses bateaux.
 import { CloudSection, RevealBlock, DestCard } from '../caribbean-v15/CaribbeanV15Base';
 import { PACIFIC_GROUPS } from './pacificGroups';

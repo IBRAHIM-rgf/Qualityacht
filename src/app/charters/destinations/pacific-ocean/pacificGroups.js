@@ -20,19 +20,19 @@ export const PACIFIC_REGIONS = [
     zones: [['Bahía Solano', 6.22, -77.41, 'colombia-pacific-bahia-solano'], ['Nuquí', 5.71, -77.27, 'colombia-pacific-nuqui'], ['Gorgona', 2.97, -78.18, 'colombia-pacific-gorgona']] },
 ];
 
-// Cases : bateaux de la case, de ses regions et de leurs sous-regions. Pas de version floue
-// fournie : photo reelle pour les deux etats.
+// Cases : bateaux de la case, de ses regions et de leurs sous-regions. Photo floue puis reelle
+// (client 2026-12-28).
 const card = (slug, name) => {
   const regs = PACIFIC_REGIONS.filter((r) => r.card === slug);
   const keys = [...new Set(regs.flatMap((r) => [r.key, ...r.zones.map((z) => z[3])]))];
-  return { slug, name, photo: `${D}/${slug}.webp`, photoFiltered: `${D}/${slug}.webp`, keys,
+  return { slug, name, photo: `${D}/${slug}.webp`, photoFiltered: `${D}/${slug}-filtered.webp`, keys,
     places: regs.flatMap((r) => r.zones.map((z) => [z[0]])) };
 };
 
-// Ordre de la grille (variante A du client).
+// Ordre de la grille (client 2026-12-28).
 export const PACIFIC_GROUPS = [
   card('hawaii', 'Hawaii'),
   card('galapagos-ecuador', 'Galápagos — Ecuador'),
-  card('colombia-pacific', 'Colombia — Pacific'),
   card('chile-easter-island', 'Chile — Easter Island'),
+  card('colombia-pacific', 'Colombia — Pacific'),
 ];
