@@ -19,7 +19,6 @@ const HORSE_IMAGES = {
   'Pacific Ocean': '/images/horse/horse pacific ocean.png',
   'Oman Gulf': '/images/horse/Horse oman gulf.png',
   'South East Asia': '/images/horse/horse south east asia.png',
-  'Africa': '/images/horse/Horses caraibes.png',
   'Caraïbes': '/images/horse/Horse Africa.png',
   'Oceania': '/images/horse/horse Oceania.png',
   'Western Mediterranean': '/images/horse/leo_visions-0cVfIh1GVcs-unsplash.jpg',
