@@ -62,11 +62,6 @@ export const PET_DESTINATIONS = [
     intro: 'The French Riviera, the Balearic Islands, Corsica, Sardinia and the Amalfi Coast are classic destinations to enjoy with your four-legged companion. In France, Spain, Italy and Monaco, dogs and cats need an ISO microchip, a rabies vaccination and an EU pet passport or an animal health certificate, and yachts arriving from outside the EU must enter through an approved point of entry. We handle the documents so you can simply enjoy the cruise.',
   },
   {
-    slug: 'africa', item: 'Africa', title: 'Africa',
-    subtitle: 'Wild Coasts, Together',
-    intro: 'Africa’s coastlines are as varied as its wildlife, and so are the rules for bringing a pet on board. Requirements can include import permits, health certificates, rabies titer tests and quarantine depending on the country. Our team reviews the regulations for your itinerary well in advance and coordinates every formality, so your companion can travel with you in complete ease.',
-  },
-  {
     slug: 'northern-europe', item: 'Northern Europe', title: 'Northern Europe',
     subtitle: 'Fjords and Harbors, Together',
     intro: 'From the Baltic to the Norwegian fjords, Northern Europe is a welcoming region to cruise with a pet. EU countries and Norway ask for a microchip, a rabies vaccination and health documents, and dogs entering Finland and Norway also need a tapeworm treatment. Great Britain is the exception: on a private boat, pets may only arrive from Ireland or Northern Ireland. We plan your route and paperwork accordingly.',
