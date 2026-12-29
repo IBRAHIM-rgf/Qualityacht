@@ -100,12 +100,6 @@ const destinations = [
     href: "/charters/destinations/western-mediterranean",
   },
   {
-    title: "Africa",
-    description: "Long coastlines, contrasting seas and passages between two oceans.",
-    image: "/images/destinations/cards/africa-card.webp",
-    href: "/charters/destinations/africa",
-  },
-  {
     title: "Northern Europe",
     description: "Northern fjords, skerries and cool-water cruising under wide skies.",
     image: "/images/destinations/cards/northern-europe-card.webp",
