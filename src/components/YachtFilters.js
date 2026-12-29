@@ -24,7 +24,6 @@ const DESTINATIONS = [
   { value: 'arabian-gulf', label: 'Oman Gulf' },
   { value: 'south-east-asia', label: 'South East Asia' },
   { value: 'west-mediterranean', label: 'Western Mediterranean' },
-  { value: 'africa', label: 'Africa' },
   { value: 'northern-europe', label: 'Northern Europe' },
   { value: 'caribbean', label: 'Caribbean' },
   { value: 'oceania', label: 'Oceania' },
