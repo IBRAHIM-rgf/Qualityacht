@@ -49,7 +49,6 @@ const regions = [
   { name: 'Oman Gulf',              image: '/images/destinations/animals/Oman-Gulf.jpeg',              groups: soon },
   { name: 'South East Asia',        image: '/images/destinations/animals/SOUTH-EAST-ASIA.jpeg',        groups: soon },
   { name: 'Western Mediterranean',  image: '/images/destinations/animals/Western-Mediterranean.webp',  groups: soon },
-  { name: 'Africa',                 image: '/images/destinations/animals/africa.jpeg',                 groups: soon },
   { name: 'Northern Europe',        image: '/images/destinations/animals/articbynortherneurope.jpg',   groups: soon },
   { name: 'Oceania',                image: '/images/destinations/animals/oceania.jpeg',                groups: soon },
   { name: 'The Antarctica',             image: '/images/destinations/animals/Antarctica.jpg',              groups: soon },
