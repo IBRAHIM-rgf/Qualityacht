@@ -109,7 +109,6 @@ export const DESTINATION_REGION = {
   'oman-gulf': 'arabian-gulf',
   'south-east-asia': 'south-east-asia',
   'western-mediterranean': 'west-mediterranean',
-  'africa': 'africa',
   'northern-europe': 'northern-europe',
   'oceania': 'oceania',
 };
@@ -138,7 +137,6 @@ export const destinationItems = [
   { slug: 'oman-gulf', title: 'Oman Gulf',             image: '/images/destinations/animals/Oman-Gulf.jpeg' },
   { slug: 'south-east-asia', title: 'South East Asia',       image: '/images/destinations/animals/SOUTH-EAST-ASIA.jpeg' },
   { slug: 'western-mediterranean', title: 'Western Mediterranean', image: '/images/destinations/animals/Western-Mediterranean.webp' },
-  { slug: 'africa', title: 'Africa',                image: '/images/destinations/animals/africa.jpeg' },
   { slug: 'northern-europe', title: 'Northern Europe',       image: '/images/destinations/animals/articbynortherneurope.jpg' },
   { title: 'Caraïbes',              image: '/images/destinations/animals/caraibes.jpg', caribbean: true },
   { slug: 'oceania', title: 'Oceania',               image: '/images/destinations/animals/oceania.jpeg' },
