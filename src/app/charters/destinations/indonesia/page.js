@@ -9,6 +9,7 @@ import VideoHero from '@/components/vibe/VideoHero';
 import IndonesiaRegionCards from './IndonesiaRegionCards';
 import IndonesiaRegions from './IndonesiaRegions';
 import DestinationCta from '../_shared/DestinationCta';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/indonesia');
@@ -51,6 +52,8 @@ export default function Page() {
       <IndonesiaRegions />
       {/* Image du bas + CTA (client 2026-12-17). */}
       <DestinationCta photo="/media/client/2026-12-17/indonesia-cta/bali-penjor.jpg" region="Indonesia" />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </>
   );
 }
