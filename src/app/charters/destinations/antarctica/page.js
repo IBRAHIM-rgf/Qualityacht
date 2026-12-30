@@ -11,6 +11,7 @@ import AntarcticaRegions from './AntarcticaRegions';
 import AntarcticaRegionCards from './AntarcticaRegionCards';
 import AntarcticaCta from './AntarcticaCta';
 import AntarcticaEclat from './AntarcticaEclat';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 const HERO = '/media/client/2026-10-10/antarctica-hero';
 
@@ -54,6 +55,8 @@ export default function AntarcticaPage() {
       <AntarcticaRegions />
       {/* Image du bas + CTA (client 2026-11-17), comme Indian Ocean. */}
       <AntarcticaCta />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </div>
   );
 }
