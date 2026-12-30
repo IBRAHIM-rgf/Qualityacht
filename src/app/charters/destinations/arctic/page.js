@@ -10,6 +10,7 @@ import ArcticRegionCards from './ArcticRegionCards';
 import BahamasPopularDestinations from '../bahamas/BahamasPopularDestinations';
 import ArcticCta from './ArcticCta';
 import ArcticEclat from './ArcticEclat';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 const HERO = '/media/client/2026-11-18/arctic-hero';
 
@@ -65,6 +66,8 @@ export default function Page() {
       <BahamasPopularDestinations items={ARCTIC_FLOWERS} />
       {/* Image du bas + CTA (client 2026-11-21), comme Antarctica. */}
       <ArcticCta />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </>
   );
 }
