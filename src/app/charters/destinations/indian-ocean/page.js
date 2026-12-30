@@ -12,6 +12,7 @@ import IndianOceanRegionCards from './IndianOceanRegionCards';
 import IndianOceanRegions from './IndianOceanRegions';
 import IndianOceanCta from './IndianOceanCta';
 import BahamasPopularDestinations from '../bahamas/BahamasPopularDestinations';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/indian-ocean');
@@ -61,6 +62,8 @@ export default function IndianOceanPage() {
       <IndianOceanRegions />
       <BahamasPopularDestinations items={IO_FLOWERS} />
       <IndianOceanCta />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </div>
   );
 }
