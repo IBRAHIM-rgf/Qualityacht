@@ -5,6 +5,7 @@ import OmanGulfRegionCards from './OmanGulfRegionCards';
 import OmanGulfRegions from './OmanGulfRegions';
 import DestinationCta from '../_shared/DestinationCta';
 import OmanGulfEclat from './OmanGulfEclat';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/oman-gulf');
@@ -51,6 +52,8 @@ export default function Page() {
       <OmanGulfRegions />
       {/* Image du bas + CTA (client 2026-12-08) : photo de la mosquee du client. */}
       <DestinationCta photo="/media/client/2026-12-08/oman-gulf/gulf-mosque.webp" region="Oman & The Gulf" />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </>
   );
 }
