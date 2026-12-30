@@ -1,0 +1,103 @@
+'use client';
+
+// ══ East Asia — « l'eclat » (cartes flottantes qui jaillissent du centre) ══
+// Meme composant et meme mise en scene que Oman & The Gulf (OmanGulfEclat), avec le collage du
+// client (east-asia-collage-avec-medias, 2026-12-30) : 4 photos, 2 videos, 4 cartes de texte et le
+// titre au centre, aux positions du fichier (maquette 1172 x 936 convertie en %).
+// Aucun recadrage : chaque media garde son format.
+
+import Link from 'next/link';
+import VibeCard from '@/components/vibe/VibeCard';
+import FloatingScatter from '@/components/vibe/FloatingScatter';
+
+const D = '/media/client/2026-12-30/east-asia-eclat';
+const photoTram = { src: `${D}/hong-kong-tram.jpg`, desc: 'Red double-decker tram on a Hong Kong street', aspect: 'aspect-[1353/1043]' };
+const photoOpera = { src: `${D}/cantonese-opera.jpg`, desc: 'Cantonese opera performer holding a painted fan', aspect: 'aspect-[3/2]' };
+const photoBrush = { src: `${D}/calligraphy.jpg`, desc: 'Chinese calligraphy brushes resting on a wooden stand', aspect: 'aspect-[3/2]' };
+const photoTaiChi = { src: `${D}/tai-chi.jpg`, desc: 'Tai chi master above a yin-yang of incense sticks', aspect: 'aspect-[3/2]' };
+const vid1 = { src: `${D}/video-1.mp4`, poster: `${D}/video-1.jpg`, aspect: 'aspect-video' };
+const vid2 = { src: `${D}/video-2.mp4`, poster: `${D}/video-2.jpg`, aspect: 'aspect-[2048/1080]' };
+
+function TextCard({ kicker, children }) {
+  return (
+    <div className="rounded-2xl border border-[#C0C0C0]/20 bg-[#2e2f32]/95 backdrop-blur-sm shadow-[0_20px_45px_-15px_rgba(0,0,0,0.7)] p-5">
+      {kicker && (
+        <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-[#c2622a] mb-2.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#c2622a]" />{kicker}
+        </span>
+      )}
+      <p className="text-[13px] md:text-sm leading-relaxed text-[#acb0cd]">{children}</p>
+    </div>
+  );
+}
+
+const hl = 'text-[#bd9973] font-semibold';
+const T1 = (
+  <TextCard kicker="Neon & Temple">
+    From the neon skyline of <span className={hl}>Hong Kong</span> to the night markets of{' '}
+    <span className={hl}>Taipei</span>, step ashore into electric cities — then return to the{' '}
+    <span className={hl}>calm of your yacht</span>.
+  </TextCard>
+);
+const T2 = (
+  <TextCard kicker="Living Heritage">
+    <span className={hl}>Cantonese opera</span>, <span className={hl}>ink calligraphy</span> and the grace of{' '}
+    <span className={hl}>tai chi</span> still shape daily life. Private guides open temples, workshops and tea
+    houses few visitors see.
+  </TextCard>
+);
+const T3 = (
+  <TextCard kicker="Islands & Seas">
+    The <span className={hl}>Seto Inland Sea</span>, coral-fringed <span className={hl}>Okinawa</span>, volcanic{' '}
+    <span className={hl}>Jeju</span> and the warm waters of <span className={hl}>Hainan</span> — each island its own
+    world.
+  </TextCard>
+);
+const T4 = (
+  <TextCard kicker="Your Voyage">
+    <span className={hl}>Omakase</span> on deck, sunset over <span className={hl}>Victoria Harbour</span>, a crossing
+    to <span className={hl}>Macao</span> or <span className={hl}>Busan</span> — every itinerary{' '}
+    <span className={hl}>tailored around you</span>.
+  </TextCard>
+);
+
+const P = (m) => <VibeCard src={m.src} alt={m.desc} aspect={m.aspect} />;
+const Vd = (m) => <VibeCard videoSrc={m.src} poster={m.poster} aspect={m.aspect} />;
+
+// Positions du collage du client (maquette 1172 x 936), converties en %, comme Oman & The Gulf.
+const scatterCards = [
+  { key: 't1', pos: { left: '7.3%', top: '2.4%', width: '236px' }, depth: 40, fd: '7s', d: 0, node: T1 },
+  { key: 'p1', pos: { left: '28.2%', top: '4.5%', width: '190px' }, depth: -30, fd: '6.5s', d: 150, node: P(photoTram) },
+  { key: 'v1', pos: { left: '69.1%', top: '1.5%', width: '262px' }, depth: 52, fd: '8.5s', d: 300, node: Vd(vid1) },
+  { key: 'p2', pos: { left: '7.3%', top: '25.9%', width: '190px' }, depth: -44, fd: '6.8s', d: 450, node: P(photoOpera) },
+  { key: 't2', pos: { left: '73.2%', top: '25.6%', width: '236px' }, depth: 34, fd: '7.5s', d: 600, node: T2 },
+  { key: 'v2', pos: { left: '7.6%', top: '57.9%', width: '270px' }, depth: -50, fd: '8s', d: 750, node: Vd(vid2) },
+  { key: 'p3', pos: { left: '73%', top: '59.3%', width: '210px' }, depth: 46, fd: '6.2s', d: 900, node: P(photoBrush) },
+  { key: 't3', pos: { left: '7.3%', top: '77.4%', width: '236px' }, depth: 28, fd: '5.8s', d: 1050, node: T3 },
+  { key: 'p4', pos: { left: '30.3%', top: '80.1%', width: '200px' }, depth: -36, fd: '6.4s', d: 1200, node: P(photoTaiChi) },
+  { key: 't4', pos: { left: '73.2%', top: '75.4%', width: '236px' }, depth: 30, fd: '6.6s', d: 1350, node: T4 },
+];
+
+const mobileNodes = [P(photoTram), T1, Vd(vid1), T2, P(photoOpera), Vd(vid2), P(photoBrush), T3, P(photoTaiChi), T4];
+
+export default function EastAsiaEclat() {
+  return (
+    <div className="bg-[#26272a] text-[#acb0cd]">
+      <section className="px-4 md:px-16 py-16 md:py-24">
+        <FloatingScatter cards={scatterCards} mobileNodes={mobileNodes} minHeightClass="lg:min-h-[1080px]" revealDurationMs={2800}>
+          <span className="inline-block rounded-full border border-[#C0C0C0]/40 bg-[#2e2f32] px-4 py-1.5 text-[10px] md:text-xs uppercase tracking-[0.3em] text-[#c2622a] mb-6">At a glance</span>
+          <h2 className="trajan-regular text-2xl md:text-4xl lg:text-5xl uppercase tracking-[0.08em] text-[#acb0cd] leading-tight max-w-2xl mx-auto">
+            East Asia,<br className="hidden md:block" /> Curated Around You
+          </h2>
+          <Link
+            href="/yachts?destination=east-asia"
+            className="group mt-8 inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full border border-[#C0C0C0] bg-[#2e2f32]/60 px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#acb0cd] transition-colors duration-300 hover:border-[#c2622a] hover:text-[#c2622a] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c2622a]"
+          >
+            Explore the East Asia Fleet
+            <span aria-hidden className="text-[#c2622a] transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+          </Link>
+        </FloatingScatter>
+      </section>
+    </div>
+  );
+}

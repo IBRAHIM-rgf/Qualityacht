@@ -6,6 +6,7 @@
 import { seo } from '@/lib/seoMeta';
 import Link from 'next/link';
 import VideoHero from '@/components/vibe/VideoHero';
+import EastAsiaEclat from './EastAsiaEclat';
 import EastAsiaRegionCards from './EastAsiaRegionCards';
 import EastAsiaRegions from './EastAsiaRegions';
 import DestinationCta from '../_shared/DestinationCta';
@@ -46,6 +47,8 @@ export default function Page() {
           </div>
         </VideoHero>
       </div>
+      {/* Eclat (cartes flottantes), comme Oman & The Gulf : juste sous le hero (client 2026-12-30). */}
+      <EastAsiaEclat />
       <EastAsiaRegionCards />
       {/* Destinations by Region (client 2026-12-27, PDF). */}
       <EastAsiaRegions />
