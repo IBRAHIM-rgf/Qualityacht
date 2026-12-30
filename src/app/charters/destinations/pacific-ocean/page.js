@@ -8,6 +8,7 @@ import VideoHero from '@/components/vibe/VideoHero';
 import PacificRegionCards from './PacificRegionCards';
 import PacificRegions from './PacificRegions';
 import DestinationCta from '../_shared/DestinationCta';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/pacific-ocean');
@@ -50,6 +51,8 @@ export default function Page() {
       <PacificRegions />
       {/* Photo du bas (client 2026-12-27). */}
       <DestinationCta photo="/media/client/2026-12-27/pacific-cta/surf.jpg" region="Pacific Ocean" textColor="#26272a" titleColor="#3A3B3F" />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </>
   );
 }
