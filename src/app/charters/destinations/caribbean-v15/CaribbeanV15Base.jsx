@@ -270,10 +270,19 @@ export function DestCard({ name, image, imageOld, href, index = 0, sizeClass = '
 
 // ── Bandeau st-barth + CTA — brightness filtré au début, couleur normale au scroll
 // src : photo du bandeau (defaut = photo Caraibes ; /charters/destinations/bahamas passe la sienne).
-export function StBarthBandeau({ children, src = '/images/destinations/Caraibes_charters.png' }) {
+// slideTitle (pages destination, client 2026-12-30) : le cadre « Plan Your … Charter » arrive
+// depuis la gauche quand la section entre dans l'ecran.
+export function StBarthBandeau({ children, src = '/images/destinations/Caraibes_charters.png', slideTitle = false }) {
   const [ref, lit] = useScrollLit(200);
   return (
-    <div ref={ref} className="relative h-[55vh] md:h-[75vh] overflow-hidden">
+    <div ref={ref} className={`relative h-[55vh] md:h-[75vh] overflow-hidden${slideTitle ? ` sb-slide${lit ? ' sb-lit' : ''}` : ''}`}>
+      {slideTitle && (
+        <style>{`
+          .sb-slide div:has(> h2) { opacity: 0; transform: translateX(-60vw); transition: transform 1.6s cubic-bezier(0.22,1,0.36,1) .2s, opacity 1.2s ease .2s; }
+          .sb-slide.sb-lit div:has(> h2) { opacity: 1; transform: translateX(0); }
+          @media (prefers-reduced-motion: reduce) { .sb-slide div:has(> h2) { opacity: 1; transform: none; transition: none; } }
+        `}</style>
+      )}
       <Image
         src={src}
         alt=""
@@ -967,7 +976,7 @@ export default function CaribbeanV15Page({
         </CloudSection>
 
         {/* ══ BANDEAU st-barth + CTA — filtré au début, original à la fin ══ */}
-        <StBarthBandeau>
+        <StBarthBandeau slideTitle>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 md:px-6 gap-5">
             {/* Card 1 : Ready to Sail + titre (transparent 20%, texte lavande) */}
             <div className="rounded-2xl border border-[#C0C0C0] bg-[#3a3b3f]/20 backdrop-blur-sm px-3 md:px-4 py-1.5 md:py-2 max-w-xs md:max-w-xl">
