@@ -9,6 +9,7 @@ import VideoHero from '@/components/vibe/VideoHero';
 import SouthEastAsiaRegionCards from './SouthEastAsiaRegionCards';
 import SouthEastAsiaRegions from './SouthEastAsiaRegions';
 import DestinationCta from '../_shared/DestinationCta';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/south-east-asia');
@@ -51,6 +52,8 @@ export default function Page() {
       <SouthEastAsiaRegions />
       {/* Image du bas + CTA (client 2026-12-20). */}
       <DestinationCta photo="/media/client/2026-12-17/east-asia-cta/vietnam-fisherman-sunset.jpg" region="South East Asia" />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </>
   );
 }
