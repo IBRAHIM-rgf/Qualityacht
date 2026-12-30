@@ -7,6 +7,7 @@ import VideoHero from '@/components/vibe/VideoHero';
 import NorthernEuropeRegionCards from './NorthernEuropeRegionCards';
 import NorthernEuropeRegions from './NorthernEuropeRegions';
 import DestinationCta from '../_shared/DestinationCta';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/arctic-northern-europe');
@@ -51,6 +52,8 @@ export default function Page() {
       {/* Liste des bateaux en bas de page retiree (client 2026-12-08), comme Caribbean :
           les bateaux sont dans les pages des cases. */}
       <DestinationCta photo="/media/client/2026-12-08/northern-europe-cta/nyhavn-copenhagen.jpg" region="Northern Europe" />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </>
   );
 }
