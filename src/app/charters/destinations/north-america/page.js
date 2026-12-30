@@ -11,6 +11,7 @@ import NorthAmericaRegionCards from './NorthAmericaRegionCards';
 import BahamasPopularDestinations from '../bahamas/BahamasPopularDestinations';
 import NorthAmericaCta from './NorthAmericaCta';
 import NorthAmericaEclat from './NorthAmericaEclat';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 // Ronds fleurs (client 2026-10-19), meme section que Bahamas : photo filtree au repos,
 // couleur au survol. Noms = les 5 regions (choix du client).
@@ -77,6 +78,8 @@ export default function NorthAmericaPage({
       <NorthAmericaRegions />
       <BahamasPopularDestinations items={NA_FLOWERS} />
       <NorthAmericaCta />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </div>
   );
 }
