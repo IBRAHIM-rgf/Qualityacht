@@ -10,6 +10,7 @@ import EastAsiaEclat from './EastAsiaEclat';
 import EastAsiaRegionCards from './EastAsiaRegionCards';
 import EastAsiaRegions from './EastAsiaRegions';
 import DestinationCta from '../_shared/DestinationCta';
+import DestinationFaq from '../_shared/DestinationFaq';
 
 // Titre et description Google (SEO etape 3, client 2026-11-01).
 export const metadata = seo('/charters/destinations/east-asia');
@@ -54,6 +55,8 @@ export default function Page() {
       <EastAsiaRegions />
       {/* Image du bas + CTA (client 2026-12-13 ; nouvelles photos 2026-12-17 et 2026-12-20). */}
       <DestinationCta photo="/media/client/2026-12-20/east-asia-cta/shanghai-pavilion-night.jpg" region="East Asia" />
+      {/* FAQ, comme la page Caraibes (client 2026-12-30). */}
+      <DestinationFaq />
     </>
   );
 }
