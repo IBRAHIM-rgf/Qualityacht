@@ -3,6 +3,7 @@
 import { seo } from '@/lib/seoMeta';
 import Link from 'next/link';
 import VideoHero from '@/components/vibe/VideoHero';
+import CentralAmericaEclat from './CentralAmericaEclat';
 import CentralAmericaRegions from './CentralAmericaRegions';
 import CentralAmericaRegionCards from './CentralAmericaRegionCards';
 import CentralAmericaCta from './CentralAmericaCta';
@@ -45,6 +46,8 @@ export default function Page() {
           </div>
         </VideoHero>
       </div>
+      {/* Eclat (cartes flottantes), comme l'Arctic : juste sous le hero (client 2026-12-31). */}
+      <CentralAmericaEclat />
       {/* Cases 12 colonnes (client 2026-12-06), au-dessus de Destinations by Region. */}
       <CentralAmericaRegionCards />
       <CentralAmericaRegions />
