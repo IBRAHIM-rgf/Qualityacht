@@ -30,7 +30,10 @@ export default function GroupCharter() {
   return (
     <ItemsGrid
       title="Group Yacht Charter"
-      heroImage="/media/client/lydie/2026-08-27/group-charter/hero/group-charter-hero.jpg"
+      // Hero video (client 2027-01-01), comme Day Charter et Destinations.
+      heroVideo="/media/client/2027-01-01/group-hero/hero.mp4"
+      heroVideoPoster="/media/client/2027-01-01/group-hero/poster.jpg"
+      heroVideoCover
       bgImage="/images/services-bg.png"
       items={groupItems}
     />
